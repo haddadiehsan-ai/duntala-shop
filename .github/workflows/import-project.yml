@@ -1,0 +1,32 @@
+name: Import project files
+on:
+  push:
+    paths:
+      - ".github/workflows/import-project.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files from preview
+        run: |
+          base="https://duntala-shop-demo-tizw3a-preview.freebuff.site"
+          curl -fsSL "$base/duntala-shop.html" -o duntala-shop.html
+          curl -fsSL "$base/bean%20project.html" -o "bean project.html"
+          curl -fsSL "$base/duntala-timeline.jpg" -o duntala-timeline.jpg
+          curl -fsSL "$base/duntala-logo.png" -o duntala-logo.png
+          for name in happiness harmony lover god-mode red-hulk batman; do
+            curl -fsSL "$base/$name.jpg" -o "$name.jpg"
+          done
+          cp duntala-shop.html index.html
+          ls -l
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Update site files from preview"
+          git push
