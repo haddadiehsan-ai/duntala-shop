@@ -152,7 +152,13 @@
     .silo-control.pouring .silo-hand { opacity: 1; transform-origin: 70% 80%; animation: hand-twist .28s ease-in-out infinite alternate; }
     .bucket-area { grid-area: details; display: flex; flex-direction: column; align-items: center; align-self: center; justify-self: stretch; position: relative; z-index: 2; width: 100%; }
     .bucket-readout { text-align: center; }
-    .weight { font: 400 26px/1 var(--serif); font-variant-numeric: tabular-nums; }
+    .weight-field { position: relative; display: inline-flex; align-items: baseline; justify-content: center; gap: 5px; direction: rtl; }
+    .weight { width: 5ch; min-width: 2ch; padding: 0 2px 2px; border: 0; border-bottom: 1.5px dashed rgba(126,91,51,.55); border-radius: 0; background: transparent; color: inherit; font: 400 26px/1 var(--serif); font-variant-numeric: tabular-nums; text-align: center; direction: ltr; cursor: text; }
+    .weight:hover { border-bottom-color: #8a6336; background: rgba(255,250,240,.55); }
+    .weight:focus { border-bottom-color: #8a6336; background: #fffaf0; outline: none; }
+    .weight:focus-visible { outline: 2px solid #a65f43; outline-offset: 2px; border-radius: 4px; }
+    .weight-unit { color: var(--walnut); font: 400 20px/1 var(--serif); pointer-events: none; }
+    .weight-mirror { position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; pointer-events: none; font: 400 26px/1 var(--serif); font-variant-numeric: tabular-nums; }
     .weight-label { color: var(--muted); font-size: 10px; letter-spacing: .1em; margin-top: 5px; }
     .bucket-breakdown { width: 100%; margin-top: 10px; padding: 12px 15px 8px; border: 1px solid rgba(126,91,51,.34); border-radius: 12px; background: rgba(239,228,209,.88); box-shadow: 0 6px 16px rgba(62,42,28,.08); }
     .breakdown-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; padding-bottom: 8px; }
@@ -179,7 +185,7 @@
     .coffee-grams { flex: 0 0 auto; color: var(--walnut); font: 14px var(--serif); font-variant-numeric: tabular-nums; }
     .wall-hint { grid-area: hint; color: var(--muted); font-size: 11px; text-align: center; margin: 5px 0 0; }
     .wall-hint strong { color: var(--walnut); font-weight: 700; }
-    .result-row { display: grid; grid-template-columns: 1fr auto; align-items: stretch; gap: 12px; margin: 12px 0 0; }
+    .result-row { display: grid; grid-template-columns: 1fr auto auto; align-items: stretch; gap: 12px; margin: 12px 0 0; }
     .selection-card { min-height: 74px; border: 1px solid rgba(126,91,51,.34); border-radius: 13px; background: rgba(235,222,200,.84); padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
     .selection-mark { width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid #d2bb91; background: #f6ecd9; color: #875f32; border-radius: 50%; display: grid; place-items: center; font: italic 17px var(--serif); }
     .selection-eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
@@ -187,6 +193,8 @@
     .selection-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
     .reset { align-self: stretch; padding: 0 18px; min-width: 130px; border: 1px solid #a68b66; border-radius: 12px; color: var(--walnut); background: rgba(225,210,185,.72); cursor: pointer; font-size: 11.5px; font-weight: 700; transition: background .15s, border-color .15s; }
     .reset:hover { background: rgba(246,236,215,.94); border-color: var(--brass); }
+    .sound-test { align-self: stretch; padding: 0 16px; min-width: 112px; border: 1px solid #a68b66; border-radius: 12px; color: var(--walnut); background: rgba(246,236,215,.9); cursor: pointer; font-size: 11.5px; font-weight: 700; transition: background .15s, border-color .15s; }
+    .sound-test:hover { background: #fff6e3; border-color: var(--brass); }
     .footnote { text-align: center; color: #85786c; font-size: 11px; margin: 12px 0 0; }
     .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 30px; background: var(--dark); color: #fff; box-shadow: 0 8px 25px rgba(33,22,15,.28); font-size: 12px; transition: opacity .18s, transform .18s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
@@ -350,6 +358,7 @@
       .topbar .sep { display: none; }
       .result-row { grid-template-columns: 1fr; }
       .reset { height: 44px; }
+      .sound-test { height: 44px; }
       .checkout-row { grid-template-columns: 1fr; }
       .feature-grid, .footer-grid { grid-template-columns: 1fr; }
     }
@@ -609,7 +618,7 @@
       <header class="silo-head">
         <span class="section-eyebrow">خرید قهوه</span>
         <h2 id="silo-heading">ترکیب مخصوص خودتو بساز</h2>
-        <p>روی بدنه هر سیلو بزنید تا ۰٫۱ گرم بریزد، یا نگه دارید تا با سرعت ۵ گرم در ثانیه سطل شما پر شود.</p>
+        <p>روی بدنه هر سیلو بزنید تا ۱ گرم بریزد، یا نگه دارید تا با سرعت ۵ گرم در ثانیه سطل شما پر شود.</p>
       </header>
 
       <div class="board" aria-label="دیوار تعاملی سیلوهای قهوه">
@@ -617,6 +626,22 @@
           <div class="silos" id="silos">
             <img class="concept-image" src="https://pub-b17e57bd543b479bafac2b7b8d1b4432.r2.dev/flow-studio-images/c0e1d59e-172b-422d-adab-45193513ebce/c5edce45-743f-492e-b20f-59c487ef9f54.webp" alt="طرح ده سیلو قهوه روی یک دیوار" draggable="false">
             <svg class="bean-flow-layer" id="bean-flow-layer" viewBox="0 0 1000 778" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="bean-pile" width="22" height="16" patternUnits="userSpaceOnUse">
+                  <rect width="22" height="16" fill="#3a2213"/>
+                  <ellipse cx="6" cy="5" rx="4.2" ry="2.8" fill="#6b4326"/>
+                  <ellipse cx="17" cy="6" rx="4.2" ry="2.8" fill="#553219"/>
+                  <ellipse cx="11" cy="12" rx="4.2" ry="2.8" fill="#7a4c2b"/>
+                  <ellipse cx="1" cy="13" rx="3.6" ry="2.4" fill="#4b2a15"/>
+                  <ellipse cx="21" cy="14" rx="3.6" ry="2.4" fill="#6b4326"/>
+                </pattern>
+                <radialGradient id="pile-shade" cx="50%" cy="35%" r="70%">
+                  <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#1a0e07" stop-opacity=".55"/>
+                </radialGradient>
+              </defs>
+              <ellipse id="bucket-fill" cx="512" cy="590" rx="72" ry="0" fill="url(#bean-pile)"></ellipse>
+              <ellipse id="bucket-fill-shade" cx="512" cy="590" rx="72" ry="0" fill="url(#pile-shade)"></ellipse>
               <g id="bean-particles"></g>
             </svg>
           </div>
@@ -624,11 +649,15 @@
         <div class="bucket-area" role="group" aria-label="سطل جمع‌آوری">
           <span class="sr-only" id="bucket" role="img" aria-label="سطل خالی است"></span>
           <div class="bucket-readout">
-            <div class="weight" id="weight">۰٫۰ گرم</div>
-            <div class="weight-label">در سطل شما</div>
+            <div class="weight-field">
+              <input class="weight" id="weight" type="text" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr" value="۰" aria-label="وزن سطل به گرم؛ عدد را می‌توانید تایپ کنید">
+              <span class="weight-unit" aria-hidden="true">گرم</span>
+              <span class="weight-mirror" id="weight-mirror" aria-hidden="true">۰</span>
+            </div>
+            <div class="weight-label">در سطل شما · عدد را می‌توانید تایپ کنید</div>
           </div>
           <section class="bucket-breakdown" aria-label="مقدار قهوه در سطل">
-            <div class="breakdown-head"><span>محتوای سطل</span><span class="breakdown-total" id="breakdown-total">۰٫۰ گرم کل</span></div>
+            <div class="breakdown-head"><span>محتوای سطل</span><span class="breakdown-total" id="breakdown-total">۰ گرم کل</span></div>
             <div class="checkout-row">
               <div class="price-summary">
                 <span class="price-title">قیمت کل</span>
@@ -645,7 +674,7 @@
             <ul class="breakdown-list" id="breakdown-list"><li class="breakdown-empty">مقدار قهوه‌های شما اینجا نمایش داده می‌شود.</li></ul>
           </section>
         </div>
-        <p class="wall-hint"><strong>بزنید</strong> روی هر سیلو برای ۰٫۱ گرم <span aria-hidden="true">·</span> <strong>نگه دارید</strong> تا ۵ گرم در ثانیه بریزد</p>
+        <p class="wall-hint"><strong>بزنید</strong> روی هر سیلو برای ۱ گرم <span aria-hidden="true">·</span> <strong>نگه دارید</strong> تا ۵ گرم در ثانیه بریزد <span aria-hidden="true">·</span> <strong>تایپ کنید</strong> عدد بالای سطل را تا گرم دلخواه دستی وارد شود</p>
       </div>
 
       <section class="result-row" aria-label="انتخاب و کنترل سطل">
@@ -658,6 +687,7 @@
           </div>
         </div>
         <button class="reset" id="reset" type="button">خالی کردن سطل <span aria-hidden="true">↺</span></button>
+        <button class="sound-test" id="sound-test" type="button">آزمایش صدا</button>
       </section>
       <p class="footnote">جزئیات قهوه‌ها پیش‌نمایش است. قیمت‌ها تخمینی و بر اساس قیمت هر کیلوگرم است.</p>
     </div>
@@ -952,7 +982,7 @@
       { type: "Arabica", origin: "Costa Rica", originFa: "کاستاریکا", typeFa: "عربیکا", roast: "Light roast", roastFa: "رست روشن", pricePerKg: 5400000 },
     ];
     const formatToman = (amount) => `${new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(amount)} تومان`;
-    const fmt = (value) => value.toLocaleString("fa-IR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const fmt = (value) => Math.round(value).toLocaleString("fa-IR", { maximumFractionDigits: 0 });
 
     const siloHost = document.getElementById("silos");
     const beanParticles = document.getElementById("bean-particles");
@@ -961,7 +991,88 @@
     labelLayer.setAttribute("aria-hidden", "true");
     siloHost.appendChild(labelLayer);
     const amountEl = document.getElementById("weight");
+    const amountMirror = document.getElementById("weight-mirror");
     const bucket = document.getElementById("bucket");
+    const bucketFill = document.getElementById("bucket-fill");
+    const bucketFillShade = document.getElementById("bucket-fill-shade");
+    let editSnapshot = null;
+    let manualStart = 0;
+    const MANUAL_MAX_GRAMS = 5000;
+    function paintBucketFill() {
+      const ry = grams > 0 ? (2 + Math.min(1, grams / 250) * 16) : 0;
+      [bucketFill, bucketFillShade].forEach((el) => { if (el) el.setAttribute("ry", ry.toFixed(1)); });
+    }
+    function layoutAmountInput() {
+      if (!amountMirror) return;
+      amountMirror.textContent = amountEl.value || "۰";
+      amountEl.style.width = `${Math.ceil(amountMirror.getBoundingClientRect().width) + 12}px`;
+    }
+    function setAmountDisplay() {
+      // Do not overwrite the number while the user types it.
+      if (document.activeElement === amountEl) return;
+      amountEl.value = fmt(grams);
+    }
+    function paintBucket() {
+      setAmountDisplay();
+      layoutAmountInput();
+      const fill = Math.max(3, Math.min(93, (grams / 250) * 93));
+      bucket.style.setProperty("--fill-height", `${fill}%`);
+      bucket.setAttribute("aria-label", grams > 0 ? `سطل شامل ${fmt(grams)} گرم قهوه است` : "سطل خالی است");
+      paintBucketFill();
+      renderBreakdown();
+    }
+    function selectCoffee(index, eyebrow) {
+      selectedIndex = index;
+      document.querySelectorAll(".silo-control").forEach((el, i) => {
+        const on = i === index;
+        el.classList.toggle("is-selected", on);
+        el.setAttribute("aria-pressed", String(on));
+      });
+      labelLayer.querySelectorAll(".silo-label-overlay").forEach((el, i) => el.classList.toggle("is-selected", i === index));
+      const coffee = coffees[index];
+      document.getElementById("selection-eyebrow").textContent = eyebrow || "آخرین قهوه ریخته‌شده";
+      document.getElementById("selection-name").textContent = coffee.originFa;
+      document.getElementById("selection-meta").textContent = `${coffee.typeFa} · ${coffee.roastFa}`;
+    }
+    function applyManualGrams(target, base) {
+      const next = Math.round(Math.max(0, Math.min(MANUAL_MAX_GRAMS, target)));
+      const before = base || { grams, poured: poured.slice(), selectedIndex };
+      let index = before.selectedIndex;
+      const delta = next - before.grams;
+      const nextPoured = before.poured.slice();
+      if (delta > 0) {
+        if (index < 0) index = 0;
+        nextPoured[index] += delta;
+      } else if (delta < 0) {
+        let need = -delta;
+        const order = [];
+        if (index >= 0) order.push(index);
+        for (let i = coffees.length - 1; i >= 0; i--) if (i !== index) order.push(i);
+        order.forEach((i) => {
+          if (need <= 0) return;
+          const take = Math.min(nextPoured[i], need);
+          nextPoured[i] -= take;
+          need -= take;
+        });
+      }
+      nextPoured.forEach((amount, i) => { poured[i] = amount; });
+      grams = next;
+      if (selectedIndex < 0 && index >= 0) selectCoffee(index, "انتخاب دستی");
+      paintBucket();
+      return next;
+    }
+    function readManualText() {
+      // Keep whole grams only: drop thousands separators and anything after a decimal point.
+      let text = amountEl.value
+        .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+        .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+        .replace(/[٬،,\s]/g, "")
+        .split(/[.٫]/)[0]
+        .replace(/[^\d]/g, "");
+      if (text.length > 7) text = text.slice(0, 7);
+      if (text !== amountEl.value) amountEl.value = text;
+      return text;
+    }
     const toast = document.getElementById("toast");
     const addToCartBtn = document.getElementById("add-to-cart");
     const HOLD_DELAY = 300;
@@ -974,63 +1085,246 @@
     let flowVersion = 0;
     const pressStates = new WeakMap();
 
-    // Sound: a small clink on tap, and a soft pour noise while holding.
-    let audioContext, noiseBuffer, pourNoiseSource, pourNoiseGain, clinkTimer;
+    // Sound: a bean clink on tap, a soft stream noise and a bean patter into the bucket while holding.
+    let audioContext, soundOut, noiseBuffer, pourNoiseSource, pourNoiseGain, clinkTimer, pourActive = false;
+    let fallbackClink, fallbackThump, fallbackPour;
     function unlockAudio() {
+      try {
+        // iPhone: keep sound on when the ring/silent switch is on.
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback";
+      } catch (e) {}
       if (!audioContext) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        audioContext = new AudioCtx();
-        noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate, audioContext.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * .45;
+        if (!AudioCtx) { buildFallbackAudio(); return; }
+        try {
+          audioContext = new AudioCtx();
+          // A limiter keeps the louder sound clear and stops it from clicking.
+          soundOut = audioContext.createDynamicsCompressor();
+          soundOut.threshold.value = -18;
+          soundOut.knee.value = 12;
+          soundOut.ratio.value = 12;
+          soundOut.attack.value = .002;
+          soundOut.release.value = .12;
+          soundOut.connect(audioContext.destination);
+          noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate, audioContext.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * .45;
+        } catch (e) {
+          audioContext = null;
+          buildFallbackAudio();
+          return;
+        }
       }
-      if (audioContext.state === "suspended") audioContext.resume();
+      if (audioContext.state !== "running") {
+        const resumed = audioContext.resume();
+        if (resumed && resumed.catch) resumed.catch(() => {});
+      }
     }
-    function playClink(level = .045) {
-      if (!audioContext || audioContext.state !== "running") return;
+    // Fallback sounds: small WAV clips played by <audio>, for browsers that keep Web Audio paused.
+    function wavUrl(samples, rate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      const text = (offset, value) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)); };
+      text(0, "RIFF"); view.setUint32(4, 36 + samples.length * 2, true); text(8, "WAVEfmt ");
+      view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      text(36, "data"); view.setUint32(40, samples.length * 2, true);
+      for (let i = 0; i < samples.length; i++) view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
+      return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+    }
+    function buildFallbackAudio() {
+      if (fallbackClink) return;
+      try {
+        const rate = 22050;
+        const clink = new Float32Array(Math.round(rate * .26));
+        for (let i = 0; i < clink.length; i++) {
+          const t = i / rate;
+          const env = Math.exp(-t * 26) * Math.min(1, t * 900);
+          clink[i] = env * (Math.sin(2 * Math.PI * 690 * t) * .5 + Math.sin(2 * Math.PI * 1460 * t) * .3 + Math.sin(2 * Math.PI * 2780 * t) * .14);
+        }
+        const thump = new Float32Array(Math.round(rate * .2));
+        let phase = 0;
+        for (let i = 0; i < thump.length; i++) {
+          const t = i / rate;
+          const freq = 190 - 105 * Math.min(1, t / .09);
+          phase += (2 * Math.PI * freq) / rate;
+          thump[i] = Math.exp(-t * 18) * Math.min(1, t * 900) * Math.sin(phase) * .8;
+        }
+        const pour = new Float32Array(Math.round(rate * .8));
+        let last = 0;
+        for (let i = 0; i < pour.length; i++) {
+          last = last * .35 + (Math.random() * 2 - 1) * .65;
+          pour[i] = last * .45 * Math.min(1, i / 400) * Math.min(1, (pour.length - i) / 400);
+        }
+        fallbackClink = new Audio(wavUrl(clink, rate));
+        fallbackThump = new Audio(wavUrl(thump, rate));
+        fallbackPour = new Audio(wavUrl(pour, rate));
+        fallbackClink.preload = "auto"; fallbackThump.preload = "auto"; fallbackPour.preload = "auto";
+        fallbackPour.loop = true;
+      } catch (e) {}
+    }
+    function playFallback(kind) {
+      buildFallbackAudio();
+      try {
+        if (kind === "pour") {
+          fallbackPour.currentTime = 0;
+          const resumed = fallbackPour.play();
+          if (resumed && resumed.catch) resumed.catch(() => {});
+          return;
+        }
+        const source = kind === "thump" ? fallbackThump : fallbackClink;
+        const clip = source.cloneNode();
+        clip.volume = kind === "thump" ? .9 : .8;
+        const playing = clip.play();
+        if (playing && playing.catch) playing.catch(() => {});
+      } catch (e) {}
+    }
+    function stopFallbackPour() {
+      if (!fallbackPour) return;
+      try { fallbackPour.pause(); fallbackPour.currentTime = 0; } catch (e) {}
+    }
+    // True when Web Audio is running. If it is paused, try to resume and report false.
+    function canUseWebAudio() {
+      if (!audioContext) unlockAudio();
+      if (!audioContext) return false;
+      if (audioContext.state !== "running") {
+        const resumed = audioContext.resume();
+        if (resumed && resumed.catch) resumed.catch(() => {});
+        return false;
+      }
+      return true;
+    }
+    // Start the audio system on the first touch, click or key anywhere, so the first tap has sound.
+    ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((type) => {
+      document.addEventListener(type, unlockAudio, { capture: true, passive: true });
+    });
+    function playClink(level = .5) {
+      if (!canUseWebAudio()) { playFallback("clink"); return; }
       const now = audioContext.currentTime;
-      [[690, .38], [1460, .24], [2780, .12]].forEach(([freq, part]) => {
+      [[690, .38], [1460, .26], [2780, .14]].forEach(([freq, part]) => {
         const osc = audioContext.createOscillator();
         const gain = audioContext.createGain();
+        osc.type = "triangle";
         osc.frequency.value = freq * (.94 + Math.random() * .12);
         gain.gain.setValueAtTime(.0001, now);
         gain.gain.exponentialRampToValueAtTime(Math.max(.0002, level * part), now + .004);
-        gain.gain.exponentialRampToValueAtTime(.0001, now + .16 + Math.random() * .09);
-        osc.connect(gain).connect(audioContext.destination);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .2 + Math.random() * .1);
+        osc.connect(gain).connect(soundOut);
         osc.start(now);
-        osc.stop(now + .27);
+        osc.stop(now + .34);
       });
     }
+    function playThump(level = .8) {
+      if (!canUseWebAudio()) { playFallback("thump"); return; }
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(190 + Math.random() * 50, now);
+      osc.frequency.exponentialRampToValueAtTime(85, now + .09);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.0002, level), now + .006);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .16);
+      osc.connect(gain).connect(soundOut);
+      osc.start(now);
+      osc.stop(now + .18);
+    }
+    function playDrop() {
+      playThump(.75);
+      playClink(.55);
+    }
     function startPourSound() {
-      unlockAudio();
-      if (!audioContext || pourNoiseSource) return;
-      pourNoiseSource = audioContext.createBufferSource();
-      const filter = audioContext.createBiquadFilter();
-      pourNoiseGain = audioContext.createGain();
-      pourNoiseSource.buffer = noiseBuffer;
-      pourNoiseSource.loop = true;
-      filter.type = "lowpass";
-      filter.frequency.value = 3600;
-      filter.Q.value = .55;
-      pourNoiseGain.gain.setValueAtTime(.0001, audioContext.currentTime);
-      pourNoiseGain.gain.exponentialRampToValueAtTime(.022, audioContext.currentTime + .12);
-      pourNoiseSource.connect(filter).connect(pourNoiseGain).connect(audioContext.destination);
-      pourNoiseSource.start();
-      clinkTimer = window.setInterval(() => playClink(.022), 115);
+      if (pourActive) return;
+      pourActive = true;
+      try {
+        if (canUseWebAudio()) {
+          pourNoiseSource = audioContext.createBufferSource();
+          const filter = audioContext.createBiquadFilter();
+          pourNoiseGain = audioContext.createGain();
+          pourNoiseSource.buffer = noiseBuffer;
+          pourNoiseSource.loop = true;
+          filter.type = "bandpass";
+          filter.frequency.value = 1500;
+          filter.Q.value = .5;
+          pourNoiseGain.gain.setValueAtTime(.0001, audioContext.currentTime);
+          pourNoiseGain.gain.exponentialRampToValueAtTime(1, audioContext.currentTime + .08);
+          pourNoiseSource.connect(filter).connect(pourNoiseGain).connect(soundOut);
+          pourNoiseSource.start();
+          const patter = () => {
+            if (!pourActive) return;
+            playClink(.3 + Math.random() * .35);
+            if (Math.random() < .4) playThump(.35 + Math.random() * .4);
+            clinkTimer = window.setTimeout(patter, 50 + Math.random() * 80);
+          };
+          patter();
+        } else {
+          playFallback("pour");
+        }
+      } catch (e) {}
     }
     function stopPourSound() {
-      if (clinkTimer) window.clearInterval(clinkTimer);
+      if (clinkTimer) window.clearTimeout(clinkTimer);
       clinkTimer = null;
+      if (!pourActive) return;
+      pourActive = false;
+      stopFallbackPour();
       if (!pourNoiseSource) return;
       const source = pourNoiseSource;
       const gain = pourNoiseGain;
       pourNoiseSource = null;
       pourNoiseGain = null;
-      const now = audioContext.currentTime;
-      gain.gain.cancelScheduledValues(now);
-      gain.gain.setTargetAtTime(.0001, now, .035);
-      source.stop(now + .16);
+      try {
+        const now = audioContext.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setTargetAtTime(.0001, now, .035);
+        source.stop(now + .16);
+      } catch (e) {}
+    }
+    const soundTestBtn = document.getElementById("sound-test");
+    if (soundTestBtn) {
+      soundTestBtn.addEventListener("click", () => {
+        unlockAudio();
+        playClink(.9);
+        playThump(.85);
+        window.setTimeout(() => playClink(.9), 180);
+        window.setTimeout(() => {
+          const state = audioContext ? audioContext.state : "";
+          if (state === "running") soundTestBtn.textContent = "صدا فعال است ✓";
+          else if (fallbackClink) soundTestBtn.textContent = "صدا با حالت جایگزین پخش شد";
+          else soundTestBtn.textContent = "مرورگر صدا را نمی‌پذیرد";
+          window.setTimeout(() => { soundTestBtn.textContent = "آزمایش صدا"; }, 2600);
+        }, 450);
+      });
+    }
+
+    function makeBean(color) {
+      const bean = document.createElementNS(svgNS, "g");
+      bean.setAttribute("class", "bean-particle");
+      const shape = document.createElementNS(svgNS, "g");
+      const k = (.85 + Math.random() * .3).toFixed(2);
+      shape.setAttribute("transform", `scale(${k}) rotate(${Math.round(Math.random() * 360)})`);
+      const body = document.createElementNS(svgNS, "ellipse");
+      body.setAttribute("rx", "6.2");
+      body.setAttribute("ry", "4.2");
+      body.setAttribute("fill", color);
+      body.setAttribute("stroke", "rgba(32,19,11,.6)");
+      body.setAttribute("stroke-width", ".7");
+      const crease = document.createElementNS(svgNS, "path");
+      crease.setAttribute("d", "M -4.9 0 C -1.9 -2 1.9 2 4.9 0");
+      crease.setAttribute("fill", "none");
+      crease.setAttribute("stroke", "#2b1a10");
+      crease.setAttribute("stroke-opacity", ".72");
+      crease.setAttribute("stroke-width", ".9");
+      crease.setAttribute("stroke-linecap", "round");
+      shape.append(body, crease);
+      bean.appendChild(shape);
+      return bean;
+    }
+
+    function beanPath(index) {
+      const sx = 87 + index * 93.2;
+      const bend = (512 + (sx - 512) * .22).toFixed(1);
+      return `M ${sx.toFixed(1)} 428 C ${sx.toFixed(1)} 462 ${bend} 472 512 524 L 512 582`;
     }
 
     function showBeanFlow(index, stream) {
@@ -1038,27 +1332,29 @@
       beanParticles.replaceChildren();
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const coffee = coffees[index];
-      const color = coffee.roast === "Light roast" ? "#9b683c" : coffee.roast === "Dark roast" ? "#392218" : "#67402a";
-      const count = stream ? 8 : 1;
+      const color = coffee.roast === "Light roast" ? "#9b683c" : coffee.roast === "Dark roast" ? "#3a2116" : "#67402a";
+      const sx = 87 + index * 93.2;
+      const dx = Math.abs(512 - sx);
+      const travel = stream ? .72 + (dx / 1000) * .95 : .62 + (dx / 1000) * .85;
+      const path = beanPath(index);
+      const count = stream ? 26 : 2;
       for (let i = 0; i < count; i++) {
-        const bean = document.createElementNS(svgNS, "ellipse");
-        bean.setAttribute("class", "bean-particle");
-        bean.setAttribute("rx", "4.8");
-        bean.setAttribute("ry", "2.9");
-        bean.setAttribute("fill", color);
+        const bean = makeBean(color);
         const motion = document.createElementNS(svgNS, "animateMotion");
-        motion.setAttribute("path", "M 500 558 C 500 564 500 570 500 575");
-        motion.setAttribute("dur", stream ? ".65s" : ".58s");
-        motion.setAttribute("begin", `${stream ? i * .11 : 0}s`);
+        motion.setAttribute("path", path);
+        motion.setAttribute("dur", `${(travel * (.9 + Math.random() * .2)).toFixed(2)}s`);
+        motion.setAttribute("begin", stream ? `${(i * travel / count + Math.random() * .03).toFixed(2)}s` : `${(i * .14).toFixed(2)}s`);
         motion.setAttribute("rotate", "auto");
         motion.setAttribute("repeatCount", stream ? "indefinite" : "1");
         motion.setAttribute("fill", "freeze");
         bean.appendChild(motion);
         beanParticles.appendChild(bean);
       }
-      if (!stream) window.setTimeout(() => {
-        if (flowVersion === version) beanParticles.replaceChildren();
-      }, 1050);
+      if (!stream) {
+        window.setTimeout(() => {
+          if (flowVersion === version) { beanParticles.replaceChildren(); playDrop(); }
+        }, Math.round(travel * 1000));
+      }
     }
 
     function showToast(message) {
@@ -1070,25 +1366,11 @@
 
     function addCoffee(index, amount, announce = true) {
       const coffee = coffees[index];
-      grams = Math.round((grams + amount) * 10) / 10;
-      poured[index] = Math.round((poured[index] + amount) * 10) / 10;
-      if (selectedIndex !== index) {
-        selectedIndex = index;
-        document.querySelectorAll(".silo-control").forEach((el, i) => {
-          const on = i === index;
-          el.classList.toggle("is-selected", on);
-          el.setAttribute("aria-pressed", String(on));
-        });
-        labelLayer.querySelectorAll(".silo-label-overlay").forEach((el, i) => el.classList.toggle("is-selected", i === index));
-        document.getElementById("selection-eyebrow").textContent = "آخرین قهوه ریخته‌شده";
-        document.getElementById("selection-name").textContent = coffee.originFa;
-        document.getElementById("selection-meta").textContent = `${coffee.typeFa} · ${coffee.roastFa}`;
-      }
-      amountEl.textContent = `${fmt(grams)} گرم`;
-      const fill = Math.max(3, Math.min(93, (grams / 250) * 93));
-      bucket.style.setProperty("--fill-height", `${fill}%`);
-      bucket.setAttribute("aria-label", `سطل شامل ${fmt(grams)} گرم قهوه است`);
-      renderBreakdown();
+      amount = Math.round(amount);
+      grams += amount;
+      poured[index] += amount;
+      if (selectedIndex !== index) selectCoffee(index);
+      paintBucket();
       if (announce) showToast(`+${fmt(amount)} گرم · ${coffee.originFa}`);
     }
 
@@ -1140,11 +1422,12 @@
     addToCartBtn.addEventListener("click", () => {
       const rows = poured.map((amount, index) => ({ amount, coffee: coffees[index] })).filter((row) => row.amount > 0);
       if (!rows.length) return;
-      const items = rows.map(({ amount, coffee }) => ({ name: coffee.originFa, grams: amount, price: Math.round((amount / 1000) * coffee.pricePerKg) }));
-      const total = items.reduce((sum, item) => sum + item.price, 0);
+      const mix = rows.map(({ amount, coffee }) => `${coffee.originFa} ${fmt(amount)} گرم`).join(" · ");
+      const total = Math.round(rows.reduce((sum, { amount, coffee }) => sum + (amount / 1000) * coffee.pricePerKg, 0));
+      const item = { name: "انتخاب شما (God Mode)", grams, price: total, mix };
       let cart = [];
       try { cart = JSON.parse(localStorage.getItem("duntala_cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
-      cart.push({ items, total, at: Date.now() });
+      cart.push({ items: [item], total, at: Date.now() });
       try { localStorage.setItem("duntala_cart", JSON.stringify(cart)); } catch (e) {}
       showToast("قهوه‌های سطل به سبد خرید اضافه شد");
       if (typeof window.updateDuntalaCartCount === "function") window.updateDuntalaCartCount();
@@ -1165,11 +1448,11 @@
         showToast(`ریزش با سرعت ۵ گرم در ثانیه · ${coffees[index].originFa}`);
         const step = () => {
           if (pressStates.get(button) !== state || !state.held) return;
-          const target = Math.floor(((performance.now() - state.startedAt) / 1000) * POUR_RATE * 10) / 10;
-          const delta = Math.round((target - state.added) * 10) / 10;
-          if (delta >= 0.1) {
+          const target = Math.floor(((performance.now() - state.startedAt) / 1000) * POUR_RATE);
+          const delta = target - state.added;
+          if (delta >= 1) {
             addCoffee(index, delta, false);
-            state.added = Math.round((state.added + delta) * 10) / 10;
+            state.added += delta;
           }
           state.frame = window.requestAnimationFrame(step);
         };
@@ -1185,20 +1468,20 @@
       window.clearTimeout(state.timer);
       const index = state.index;
       if (!state.held) {
-        addCoffee(index, 0.1, true);
+        addCoffee(index, 1, true);
         showBeanFlow(index, false);
-        playClink(.065);
+        playClink(.7);
       } else {
         window.cancelAnimationFrame(state.frame);
-        const target = Math.floor(((performance.now() - state.startedAt) / 1000) * POUR_RATE * 10) / 10;
-        const rest = Math.round((target - state.added) * 10) / 10;
-        if (rest >= 0.1) {
+        const target = Math.floor(((performance.now() - state.startedAt) / 1000) * POUR_RATE);
+        const rest = target - state.added;
+        if (rest >= 1) {
           addCoffee(index, rest, false);
-          state.added = Math.round((state.added + rest) * 10) / 10;
+          state.added += rest;
         }
-        if (state.added < 0.1) {
-          addCoffee(index, 0.1, false);
-          state.added = 0.1;
+        if (state.added < 1) {
+          addCoffee(index, 1, false);
+          state.added = 1;
         }
         button.classList.remove("pouring");
         showBeanFlow(index, false);
@@ -1235,7 +1518,7 @@
       button.className = "silo-control";
       button.style.setProperty("--silo-x", siloX);
       button.style.setProperty("--roast-tint", coffee.roast === "Light roast" ? "#d8a85f" : coffee.roast === "Dark roast" ? "#3a2016" : "#94552f");
-      button.setAttribute("aria-label", `${coffee.originFa}، ${coffee.typeFa}، ${coffee.roastFa}. برای ریختن ۰٫۱ گرم بزنید، یا برای ریختن ۵ گرم در ثانیه نگه دارید.`);
+      button.setAttribute("aria-label", `${coffee.originFa}، ${coffee.typeFa}، ${coffee.roastFa}. برای ریختن ۱ گرم بزنید، یا برای ریختن ۵ گرم در ثانیه نگه دارید.`);
       button.setAttribute("aria-pressed", "false");
       button.innerHTML = `<span class="sr-only">${coffee.originFa}</span><span class="silo-hand" aria-hidden="true"><svg viewBox="0 0 28 32"><path d="M11.2 30c-1.8 0-3.4-.7-4.7-2L2.7 24a2.1 2.1 0 0 1 3-3l3.2 2.7V8.1a2.4 2.4 0 1 1 4.8 0v9.1h.8v-12a2.4 2.4 0 1 1 4.8 0v12h.8v-8a2.4 2.4 0 1 1 4.8 0v9.5l1-1.5a2.4 2.4 0 0 1 4 2.6l-4.7 8.1a5.2 5.2 0 0 1-4.5 2.6z" fill="#f2dfbd" stroke="#513722" stroke-width="1.7" stroke-linejoin="round" transform="translate(-2 -2) scale(.9)"/></svg></span>`;
       button.addEventListener("pointerdown", (event) => {
@@ -1250,9 +1533,9 @@
         if (performance.now() < suppressClick) return;
         // Clicks from assistive technology or programmatic activation.
         unlockAudio();
-        addCoffee(index, 0.1, true);
+        addCoffee(index, 1, true);
         showBeanFlow(index, false);
-        playClink(.065);
+        playClink(.7);
       });
       button.addEventListener("keydown", (event) => {
         if (event.key !== " " && event.key !== "Enter") return;
@@ -1279,10 +1562,8 @@
       grams = 0;
       poured.fill(0);
       selectedIndex = -1;
-      amountEl.textContent = "۰٫۰ گرم";
-      bucket.style.setProperty("--fill-height", "3%");
-      bucket.setAttribute("aria-label", "سطل خالی است");
-      renderBreakdown();
+      editSnapshot = null;
+      paintBucket();
       document.querySelectorAll(".silo-control").forEach((el) => {
         cancelPress(el);
         el.classList.remove("is-selected", "pouring");
@@ -1298,7 +1579,37 @@
       showToast("سطل خالی شد");
     });
 
-    renderBreakdown();
+    // The gram counter is also an input: type a number to set the bucket weight by hand.
+    amountEl.addEventListener("focus", () => {
+      editSnapshot = { grams, poured: poured.slice(), selectedIndex };
+      manualStart = grams;
+      amountEl.value = String(grams);
+      layoutAmountInput();
+      amountEl.select();
+    });
+    amountEl.addEventListener("input", () => {
+      const text = readManualText();
+      layoutAmountInput();
+      if (!text) return;
+      applyManualGrams(Number(text), editSnapshot);
+    });
+    amountEl.addEventListener("change", () => {
+      const text = readManualText();
+      if (!text) return;
+      const applied = applyManualGrams(Number(text), editSnapshot);
+      if (applied !== manualStart) showToast(`وزن دستی: ${fmt(applied)} گرم`);
+    });
+    amountEl.addEventListener("blur", () => {
+      editSnapshot = null;
+      paintBucket();
+    });
+    amountEl.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      amountEl.blur();
+    });
+
+    paintBucket();
   </script>
 
   <script type="text/plain" data-legacy="replaced-auth">
@@ -2161,7 +2472,7 @@
           const name = item.name || (product ? `قهوه میکس ${product.name}` : "قهوه");
           const attr = item.slug
             ? `${item.grind || ""} · ${item.grams ? toFa(item.grams) + " گرم" : ""} · تعداد ${toFa(item.qty || 1)}`
-            : `${toFa(item.grams || 0)} گرم`;
+            : `${toFa(item.grams || 0)} گرم${item.mix ? " · " + item.mix : ""}`;
           const qtyCell = item.slug
             ? `<div class="cart-qty"><button type="button" data-ei="${ei}" data-ii="${ii}" data-delta="-1" aria-label="کاهش">−</button><span>${toFa(item.qty || 1)}</span><button type="button" data-ei="${ei}" data-ii="${ii}" data-delta="1" aria-label="افزایش">+</button></div>`
             : `<span>${toFa(1)}</span>`;
@@ -2264,7 +2575,7 @@
         } catch (e) { return { name: "", mobile: "" }; }
       }
       function itemAttr(item) {
-        if (!item.slug) return `${toFa(item.grams || 0)} گرم`;
+        if (!item.slug) return `${toFa(item.grams || 0)} گرم${item.mix ? " · " + item.mix : ""}`;
         return `${item.grind || ""} · ${item.grams ? toFa(item.grams) + " گرم" : ""} · تعداد ${toFa(item.qty || 1)}`;
       }
       function itemName(item) {
@@ -2357,6 +2668,7 @@
               grams: item.grams || 0,
               qty: item.qty || 1,
               price: item.price || 0,
+              mix: item.mix || "",
             })),
             total: sums.total,
             shipping: sums.shipping,
