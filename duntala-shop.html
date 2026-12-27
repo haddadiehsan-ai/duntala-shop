@@ -152,18 +152,15 @@
     .bucket-breakdown { width: 100%; margin-top: 10px; padding: 12px 15px 8px; border: 1px solid rgba(126,91,51,.34); border-radius: 12px; background: linear-gradient(rgba(252,247,238,.56), rgba(252,247,238,.56)), url("silo-bg.jpg") 12% center / cover no-repeat #f4ead8; box-shadow: 0 6px 16px rgba(62,42,28,.08); }
     .breakdown-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; padding-bottom: 8px; }
     .breakdown-total { color: var(--walnut); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .checkout-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .checkout-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
     .price-summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; color: var(--walnut); background: linear-gradient(135deg,#f6eddd,#eee0c7); border: 1px solid rgba(167,122,62,.28); border-radius: 9px; padding: 10px 12px; min-width: 0; margin: 0; }
     .price-title { color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .08em; }
     .price-value { color: #70491e; font: 600 15px/1.2 var(--serif); font-variant-numeric: tabular-nums; text-align: left; }
     .price-note { grid-column: 1 / -1; color: #806544; font-size: 9px; line-height: 1.5; }
-    .payment-card { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 9px 11px; border: 1px solid rgba(126,91,51,.34); border-radius: 9px; background: rgba(255,253,248,.72); }
-    .payment-title { color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .08em; }
-    .payment-method { color: var(--walnut); font: 13px/1.3 var(--serif); }
-    .payment-note { color: #806544; font-size: 9px; line-height: 1.5; }
-    .payment-button { min-height: 30px; border: 1px solid #8e6a3e; border-radius: 6px; background: linear-gradient(135deg,#8a6336,#68462b); color: #fff8eb; font-size: 10px; font-weight: 700; cursor: not-allowed; opacity: .78; }
+    .payment-button { min-height: 40px; border: 1px solid #d9740a; border-radius: 9px; background: linear-gradient(135deg,#f9a03a,#ec7f0b); color: #fff; font-size: 13px; font-weight: 800; cursor: not-allowed; opacity: .72; box-shadow: 0 3px 10px rgba(196,108,10,.28); transition: filter .15s ease, transform .15s ease, opacity .15s ease; }
     .payment-button:not(:disabled) { cursor: pointer; opacity: 1; }
-    .payment-button:not(:disabled):hover { filter: brightness(1.08); }
+    .payment-button:not(:disabled):hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .payment-button:not(:disabled):active { transform: translateY(0); }
     .breakdown-list { list-style: none; margin: 0; padding: 0; }
     .breakdown-list li { display: flex; flex-direction: column; align-items: stretch; gap: 3px; border-top: 1px solid rgba(74,48,37,.1); padding: 7px 0; }
     .breakdown-empty { color: #8d8174; font: italic 13px var(--serif); }
@@ -345,7 +342,6 @@
       .result-row { grid-template-columns: 1fr; }
       .reset { height: 44px; }
       .sound-test { height: 44px; }
-      .checkout-row { grid-template-columns: 1fr; }
       .feature-grid, .footer-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -643,12 +639,7 @@
                 <strong class="price-value" id="price-value">—</strong>
                 <span class="price-note" id="price-note">قهوه بریزید تا قیمت تخمینی را ببینید.</span>
               </div>
-              <section class="payment-card" aria-label="سبد خرید">
-                <span class="payment-title">سبد خرید</span>
-                <strong class="payment-method">افزودن به سبد خرید</strong>
-                <span class="payment-note">قهوه‌های سطل را به سبد خرید اضافه کنید.</span>
-                <button class="payment-button" id="add-to-cart" type="button" disabled>افزودن به سبد خرید</button>
-              </section>
+              <button class="payment-button" id="add-to-cart" type="button" disabled>افزودن به سبد خرید</button>
             </div>
             <ul class="breakdown-list" id="breakdown-list"><li class="breakdown-empty">مقدار قهوه‌های شما اینجا نمایش داده می‌شود.</li></ul>
           </section>
