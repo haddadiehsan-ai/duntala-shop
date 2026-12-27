@@ -132,7 +132,7 @@
     .silo-control:hover { border-color: rgba(138,99,54,.5); }
     .silo-control.is-selected { border-color: rgba(156,112,56,.95); box-shadow: 0 0 0 2px rgba(167,122,62,.32); background: rgba(255,244,220,.14); }
     .silo-control:focus-visible { outline: 3px solid #a65f43; outline-offset: -3px; }
-    .silo-hand { position: absolute; z-index: 5; left: 50%; top: 90.5%; width: 74%; aspect-ratio: 28 / 32; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) rotate(0deg); transform-origin: 50% 85%; filter: drop-shadow(0 2px 2px rgba(45,28,16,.5)); transition: opacity .16s ease; }
+    .silo-hand { position: absolute; z-index: 5; left: 50%; top: 90.5%; width: 74%; aspect-ratio: 28 / 32; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) rotate(0deg); transform-origin: 50% 85%; filter: drop-shadow(0 2px 2px rgba(45,28,16,.5));       transition: opacity .08s ease; }
     .silo-hand svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .silo-control.turning .silo-hand { opacity: 1; animation: hand-twist .32s ease-in-out infinite; }
     @keyframes hand-twist {
@@ -1330,7 +1330,12 @@
       });
     }
 
-    function makeBean(color) {
+    const BEAN_ROAST_PALETTE = {
+      "Light roast": { fill: "#d9a15e", stroke: "rgba(104,58,20,.82)", crease: "#8f5a29" },
+      "Medium roast": { fill: "#8f4c27", stroke: "rgba(48,23,10,.8)", crease: "#401e0c" },
+      "Dark roast": { fill: "#1f100a", stroke: "rgba(0,0,0,.88)", crease: "#7a4a2c" },
+    };
+    function makeBean(palette) {
       const bean = document.createElementNS(svgNS, "g");
       bean.setAttribute("class", "bean-particle");
       const shape = document.createElementNS(svgNS, "g");
@@ -1339,15 +1344,15 @@
       const body = document.createElementNS(svgNS, "ellipse");
       body.setAttribute("rx", "9.4");
       body.setAttribute("ry", "6.4");
-      body.setAttribute("fill", color);
-      body.setAttribute("stroke", "rgba(32,19,11,.6)");
-      body.setAttribute("stroke-width", "1.1");
+      body.setAttribute("fill", palette.fill);
+      body.setAttribute("stroke", palette.stroke);
+      body.setAttribute("stroke-width", "1.3");
       const crease = document.createElementNS(svgNS, "path");
       crease.setAttribute("d", "M -7.4 0 C -2.9 -3 2.9 3 7.4 0");
       crease.setAttribute("fill", "none");
-      crease.setAttribute("stroke", "#2b1a10");
-      crease.setAttribute("stroke-opacity", ".72");
-      crease.setAttribute("stroke-width", "1.4");
+      crease.setAttribute("stroke", palette.crease);
+      crease.setAttribute("stroke-opacity", ".85");
+      crease.setAttribute("stroke-width", "1.6");
       crease.setAttribute("stroke-linecap", "round");
       shape.append(body, crease);
       bean.appendChild(shape);
@@ -1367,13 +1372,13 @@
       beanParticles.replaceChildren();
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const coffee = coffees[index];
-      const color = coffee.roast === "Light roast" ? "#9b683c" : coffee.roast === "Dark roast" ? "#3a2116" : "#67402a";
+      const palette = BEAN_ROAST_PALETTE[coffee.roast] || BEAN_ROAST_PALETTE["Medium roast"];
       const length = beanLength(index);
       const travel = stream ? length / 320 : length / 430;
       const path = beanPath(index);
       const count = stream ? Math.min(30, Math.max(8, Math.round(length / 21))) : 2;
       for (let i = 0; i < count; i++) {
-        const bean = makeBean(color);
+        const bean = makeBean(palette);
         const motion = document.createElementNS(svgNS, "animateMotion");
         motion.setAttribute("path", path);
         motion.setAttribute("dur", `${(travel * (.9 + Math.random() * .2)).toFixed(2)}s`);
@@ -1517,6 +1522,7 @@
       if (pressStates.has(button)) return;
       suppressClick = performance.now() + 500;
       unlockAudio();
+      twistHand(button, 0);
       const state = { index, held: false, timer: null, frame: null, startedAt: 0, added: 0 };
       state.timer = window.setTimeout(() => {
         if (pressStates.get(button) !== state) return;
@@ -1552,7 +1558,7 @@
         addCoffee(index, 1, true);
         showBeanFlow(index, false);
         playClink(.7);
-        twistHand(button, 650);
+        hideHand(button);
       } else {
         window.cancelAnimationFrame(state.frame);
         const target = Math.floor(((performance.now() - state.startedAt) / 1000) * POUR_RATE);
@@ -1566,7 +1572,7 @@
           state.added = 1;
         }
         button.classList.remove("pouring");
-        twistHand(button, 650);
+        hideHand(button);
         showBeanFlow(index, false);
         if (!siloHost.querySelector(".silo-control.pouring")) stopPourSound();
         showToast(`+${fmt(state.added)} گرم · ${coffees[index].originFa}`);
@@ -1613,7 +1619,7 @@
         addCoffee(index, 1, true);
         showBeanFlow(index, false);
         playClink(.7);
-        twistHand(button, 650);
+        hideHand(button);
       });
       button.addEventListener("keydown", (event) => {
         if (event.key !== " " && event.key !== "Enter") return;
