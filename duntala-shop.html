@@ -88,6 +88,9 @@
     .hero-dots { position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 10px; border-radius: 20px; background: rgba(18,18,26,.45); }
     .hero-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); transition: width .25s ease, background .25s ease, border-radius .25s ease; }
     .hero-dots span.is-active { width: 20px; border-radius: 4px; background: #fff; }
+    .hero-slide-collection { background: #06190d; }
+    .hero-slide-collection .hero-slide-link img { object-position: center; }
+    .hero-collection-title { position: absolute; top: 14%; left: 24px; right: 24px; z-index: 2; text-align: center; color: #fff; font-size: clamp(24px, 3.2vw, 42px); font-weight: 800; line-height: 1.35; text-shadow: 0 2px 14px rgba(0,0,0,.5); pointer-events: none; }
 
     /* Section headings */
     .section-eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
@@ -178,7 +181,7 @@
     .coffee-percent { margin-inline-start: auto; color: var(--walnut); font: 13px var(--serif); font-variant-numeric: tabular-nums; }
     .wall-hint { grid-area: hint; color: var(--muted); font-size: 11px; text-align: center; margin: 5px 0 0; }
     .wall-hint strong { color: var(--walnut); font-weight: 700; }
-    .result-row { display: grid; grid-template-columns: 1fr auto auto; align-items: stretch; gap: 12px; margin: 12px 0 0; }
+    .result-row { display: grid; grid-template-columns: 1fr auto; align-items: stretch; gap: 12px; margin: 12px 0 0; }
     .selection-card { min-height: 74px; border: 1px solid rgba(126,91,51,.34); border-radius: 13px; background: rgba(235,222,200,.84); padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
     .selection-mark { width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid #d2bb91; background: #f6ecd9; color: #875f32; border-radius: 50%; display: grid; place-items: center; font: italic 17px var(--serif); }
     .selection-eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
@@ -186,8 +189,6 @@
     .selection-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
     .reset { align-self: stretch; padding: 0 18px; min-width: 130px; border: 1px solid #a68b66; border-radius: 12px; color: var(--walnut); background: rgba(225,210,185,.72); cursor: pointer; font-size: 11.5px; font-weight: 700; transition: background .15s, border-color .15s; }
     .reset:hover { background: rgba(246,236,215,.94); border-color: var(--brass); }
-    .sound-test { align-self: stretch; padding: 0 16px; min-width: 112px; border: 1px solid #a68b66; border-radius: 12px; color: var(--walnut); background: rgba(246,236,215,.9); cursor: pointer; font-size: 11.5px; font-weight: 700; transition: background .15s, border-color .15s; }
-    .sound-test:hover { background: #fff6e3; border-color: var(--brass); }
     .footnote { text-align: center; color: #85786c; font-size: 11px; margin: 12px 0 0; }
     .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 30px; background: var(--dark); color: #fff; box-shadow: 0 8px 25px rgba(33,22,15,.28); font-size: 12px; transition: opacity .18s, transform .18s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
@@ -211,6 +212,13 @@
     .blend-old { color: var(--muted); font-size: 12.5px; text-decoration: line-through; font-variant-numeric: tabular-nums; }
     .blend-link { display: inline-flex; justify-content: center; margin-top: auto; padding: 10px 22px; border-radius: 30px; background: var(--dark); color: #fff; font-size: 12.5px; font-weight: 700; }
     .blend-link:hover { background: var(--green); }
+
+    /* Instant coffee */
+    .instant { padding: 54px 0 50px; }
+    .instant-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+    .instant-art { aspect-ratio: 2 / 3; background: #f1e6da; }
+    @media (max-width: 1040px) { .instant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .instant-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
 
     /* Features */
     .features { background: var(--light); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 0; }
@@ -324,6 +332,8 @@
       .search { order: 3; max-width: none; flex-basis: 100%; }
       .header-actions { margin-right: auto; }
       .hero-slider { aspect-ratio: 1 / 1; }
+      .hero-slide-collection .hero-slide-link img { object-fit: contain; }
+      .hero-collection-title { top: 29%; }
       .hero-info { left: 12px; right: 12px; bottom: 38px; gap: 8px; }
       .hero-old { font-size: 11px; }
       .hero-off { padding: 2px 8px; font-size: 10px; }
@@ -341,7 +351,6 @@
       .topbar .sep { display: none; }
       .result-row { grid-template-columns: 1fr; }
       .reset { height: 44px; }
-      .sound-test { height: 44px; }
       .feature-grid, .footer-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -538,6 +547,7 @@
           <li><a href="#top">خانه</a></li>
           <li><a href="#silo">سیلوهای قهوه</a></li>
           <li><a href="#blends">میکس‌های دون طلا</a></li>
+          <li><a href="#instant">قهوه‌های فوری</a></li>
           <li><a href="#features">چرا دون طلا؟</a></li>
           <li><a href="#footer">تماس با ما</a></li>
         </ul>
@@ -545,9 +555,13 @@
     </nav>
   </header>
 
-  <section class="hero" aria-label="میکس‌های دون طلا">
-    <div class="hero-slider" id="hero-slider" role="group" aria-roledescription="carousel" aria-label="میکس‌های دون طلا">
+  <section class="hero" aria-label="قهوه‌های دون طلا">
+    <div class="hero-slider" id="hero-slider" role="group" aria-roledescription="carousel" aria-label="قهوه‌های دون طلا">
       <div class="hero-track" id="hero-track">
+        <div class="hero-slide hero-slide-collection">
+          <a class="hero-slide-link" href="#instant" aria-label="مشاهده قهوه‌های فوری دون طلا"><img src="duntala-collection.jpg" alt="چهار شیشه قهوه فوری دون طلا: کلاسیک هند، کلاسیک اتیوپی، گلد کلمبیا و گلد هند"></a>
+          <div class="hero-collection-title">قهوه‌های فوری</div>
+        </div>
         <div class="hero-slide">
           <a class="hero-slide-link" href="#product/arabica-70-robusta-30" aria-label="مشاهده میکس Happiness"><img src="happiness.jpg" alt="بسته قهوه میکس Happiness برند دون طلا"></a>
           <div class="hero-info">
@@ -657,7 +671,6 @@
           </div>
         </div>
         <button class="reset" id="reset" type="button">خالی کردن سطل <span aria-hidden="true">↺</span></button>
-        <button class="sound-test" id="sound-test" type="button">آزمایش صدا</button>
       </section>
       <p class="footnote">جزئیات قهوه‌ها پیش‌نمایش است. قیمت‌ها تخمینی و بر اساس قیمت هر کیلوگرم است.</p>
     </div>
@@ -737,6 +750,58 @@
     </div>
   </section>
 
+  <section class="instant" id="instant" aria-labelledby="instant-heading">
+    <div class="container">
+      <header class="section-head">
+        <span class="section-eyebrow">قهوه فوری</span>
+        <h2 id="instant-heading">قهوه‌های فوری دون طلا</h2>
+        <p>چهار قهوه فوری دون طلا در شیشه: گلد هند، گلد کلمبیا، کلاسیک اتیوپی و کلاسیک هند.</p>
+      </header>
+      <div class="instant-grid">
+        <article class="blend-card">
+          <div class="blend-art instant-art">
+            <img src="instant-gold-india.jpg" alt="شیشه قهوه فوری گلد هند دون طلا" loading="lazy">
+          </div>
+          <div class="blend-body">
+            <h3>گلد هند</h3>
+            <div class="blend-ratio">قهوه فوری · GOLD INDIA</div>
+            <div class="blend-specs"><span>بدنه قوی</span><span>طعم پر و کامل</span></div>
+          </div>
+        </article>
+        <article class="blend-card">
+          <div class="blend-art instant-art">
+            <img src="instant-gold-colombia.jpg" alt="شیشه قهوه فوری گلد کلمبیا دون طلا" loading="lazy">
+          </div>
+          <div class="blend-body">
+            <h3>گلد کلمبیا</h3>
+            <div class="blend-ratio">قهوه فوری · GOLD COLOMBIA</div>
+            <div class="blend-specs"><span>غنی</span><span>متعادل</span></div>
+          </div>
+        </article>
+        <article class="blend-card">
+          <div class="blend-art instant-art">
+            <img src="instant-classic-ethiopia.jpg" alt="شیشه قهوه فوری کلاسیک اتیوپی دون طلا" loading="lazy">
+          </div>
+          <div class="blend-body">
+            <h3>کلاسیک اتیوپی</h3>
+            <div class="blend-ratio">قهوه فوری · CLASSIC ETHIOPIA</div>
+            <div class="blend-specs"><span>گلی</span><span>خوش‌عطر</span></div>
+          </div>
+        </article>
+        <article class="blend-card">
+          <div class="blend-art instant-art">
+            <img src="instant-classic-india.jpg" alt="شیشه قهوه فوری کلاسیک هند دون طلا" loading="lazy">
+          </div>
+          <div class="blend-body">
+            <h3>کلاسیک هند</h3>
+            <div class="blend-ratio">قهوه فوری · CLASSIC INDIA</div>
+            <div class="blend-specs"><span>غنی</span><span>پر و کامل</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="features" id="features" aria-label="مزیت‌های قهوه دون طلا">
     <div class="container feature-grid">
       <div class="feature"><div class="feature-icon" aria-hidden="true">🚚</div><div><strong>ارسال سریع</strong><span>به سراسر کشور</span></div></div>
@@ -798,6 +863,7 @@
             <li><a href="#top">خانه</a></li>
             <li><a href="#silo">سیلوهای قهوه</a></li>
             <li><a href="#blends">میکس‌های دون طلا</a></li>
+            <li><a href="#instant">قهوه‌های فوری</a></li>
             <li><a href="#features">چرا دون طلا؟</a></li>
           </ul>
         </div>
@@ -1284,23 +1350,6 @@
         source.stop(now + .16);
       } catch (e) {}
     }
-    const soundTestBtn = document.getElementById("sound-test");
-    if (soundTestBtn) {
-      soundTestBtn.addEventListener("click", () => {
-        unlockAudio();
-        playClink(.9);
-        playThump(.85);
-        window.setTimeout(() => playClink(.9), 180);
-        window.setTimeout(() => {
-          const state = audioContext ? audioContext.state : "";
-          if (state === "running") soundTestBtn.textContent = "صدا فعال است ✓";
-          else if (fallbackClink) soundTestBtn.textContent = "صدا با حالت جایگزین پخش شد";
-          else soundTestBtn.textContent = "مرورگر صدا را نمی‌پذیرد";
-          window.setTimeout(() => { soundTestBtn.textContent = "آزمایش صدا"; }, 2600);
-        }, 450);
-      });
-    }
-
     const BEAN_ROAST_PALETTE = {
       "Light roast": { fill: "#d9a15e", stroke: "rgba(104,58,20,.82)", crease: "#8f5a29" },
       "Medium roast": { fill: "#8f4c27", stroke: "rgba(48,23,10,.8)", crease: "#401e0c" },
@@ -2232,7 +2281,7 @@
       const cartContent = document.getElementById("cart-content");
       const checkoutView = document.getElementById("checkout-view");
       const checkoutContent = document.getElementById("checkout-content");
-      const homeSections = document.querySelectorAll(".hero, .silo-section, .blends, .features");
+      const homeSections = document.querySelectorAll(".hero, .silo-section, .blends, .instant, .features");
       const toman = (amount) => `${new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(amount)} تومان`;
       const toFa = (value) => value.toLocaleString("fa-IR", { useGrouping: false });
       const WEIGHTS = [
