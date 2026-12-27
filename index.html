@@ -149,7 +149,7 @@
     .weight-unit { color: var(--walnut); font: 400 20px/1 var(--serif); pointer-events: none; }
     .weight-mirror { position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; pointer-events: none; font: 400 26px/1 var(--serif); font-variant-numeric: tabular-nums; }
     .weight-label { color: var(--muted); font-size: 10px; letter-spacing: .1em; margin-top: 5px; }
-    .bucket-breakdown { width: 100%; margin-top: 10px; padding: 12px 15px 8px; border: 1px solid rgba(126,91,51,.34); border-radius: 12px; background: rgba(239,228,209,.88); box-shadow: 0 6px 16px rgba(62,42,28,.08); }
+    .bucket-breakdown { width: 100%; margin-top: 10px; padding: 12px 15px 8px; border: 1px solid rgba(126,91,51,.34); border-radius: 12px; background: linear-gradient(rgba(252,247,238,.56), rgba(252,247,238,.56)), url("silo-bg.jpg") 12% center / cover no-repeat #f4ead8; box-shadow: 0 6px 16px rgba(62,42,28,.08); }
     .breakdown-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; padding-bottom: 8px; }
     .breakdown-total { color: var(--walnut); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .checkout-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
@@ -581,13 +581,6 @@
           </div>
         </div>
         <div class="hero-slide">
-          <a class="hero-slide-link" href="#product/god-mode" aria-label="مشاهده میکس God Mode"><img src="god-mode.jpg" alt="بسته قهوه میکس God Mode برند دون طلا"></a>
-          <div class="hero-info">
-            <div class="hero-prices"><strong class="hero-price">۴٬۶۰۰٬۰۰۰ تومان</strong><span class="hero-old">۵٬۹۸۰٬۰۰۰ تومان</span><span class="hero-off">۲۳٪ تخفیف</span></div>
-            <button class="hero-add" type="button" data-slug="god-mode" data-name="God Mode" data-price="4600000">افزودن به سبد خرید</button>
-          </div>
-        </div>
-        <div class="hero-slide">
           <a class="hero-slide-link" href="#product/batman-100-robusta" aria-label="مشاهده میکس Batman"><img src="batman.jpg" alt="بسته قهوه میکس Batman برند دون طلا"></a>
           <div class="hero-info">
             <div class="hero-prices"><strong class="hero-price">۲٬۸۰۰٬۰۰۰ تومان</strong><span class="hero-old">۳٬۶۴۰٬۰۰۰ تومان</span><span class="hero-off">۲۳٪ تخفیف</span></div>
@@ -684,7 +677,7 @@
       <header class="section-head">
         <span class="section-eyebrow">میکس‌های اختصاصی</span>
         <h2 id="blends-heading">میکس‌های اختصاصی دون طلا</h2>
-        <p>شش ترکیب متعادل از عربیکا و روبوستا، بسته‌بندی یک کیلوگرمی و آماده برای فنجان بعدی شما.</p>
+        <p>پنج ترکیب متعادل از عربیکا و روبوستا، بسته‌بندی یک کیلوگرمی و آماده برای فنجان بعدی شما.</p>
       </header>
       <div class="blend-grid">
         <article class="blend-card">
@@ -734,19 +727,6 @@
             <div class="blend-specs"><span>۱ کیلوگرم</span><span>دانه کامل</span><span>رست روشن</span></div>
             <div class="blend-price-row"><span class="blend-old">۵٬۴۶۰٬۰۰۰ تومان</span><strong class="blend-price">۴٬۲۰۰٬۰۰۰ تومان</strong></div>
             <a class="blend-link" href="#product/lover-100-arabica" onclick="window.location.hash='#product/lover-100-arabica'; window.syncDuntalaRoute(); return false;">مشاهده جزئیات</a>
-          </div>
-        </article>
-        <article class="blend-card">
-          <a class="blend-art" href="#product/god-mode" aria-label="مشاهده جزئیات میکس God Mode">
-            <img src="god-mode.jpg" alt="بسته قهوه میکس God Mode" loading="lazy">
-            <span class="blend-tag">انتخاب مشتری</span>
-          </a>
-          <div class="blend-body">
-            <h3>God Mode</h3>
-            <div class="blend-ratio">ترکیب ویژه دون طلا</div>
-            <div class="blend-specs"><span>۱ کیلوگرم</span><span>دانه کامل</span><span>رست متوسط</span></div>
-            <div class="blend-price-row"><span class="blend-old">۵٬۹۸۰٬۰۰۰ تومان</span><strong class="blend-price">۴٬۶۰۰٬۰۰۰ تومان</strong></div>
-            <a class="blend-link" href="#product/god-mode" onclick="window.location.hash='#product/god-mode'; window.syncDuntalaRoute(); return false;">مشاهده جزئیات</a>
           </div>
         </article>
         <article class="blend-card">
@@ -1507,9 +1487,8 @@
     addToCartBtn.addEventListener("click", () => {
       const rows = poured.map((amount, index) => ({ amount, coffee: coffees[index] })).filter((row) => row.amount > 0);
       if (!rows.length) return;
-      const mix = rows.map(({ amount, coffee }) => `${coffee.originFa} ${fmt(amount)} گرم`).join(" · ");
       const total = Math.round(rows.reduce((sum, { amount, coffee }) => sum + (amount / 1000) * coffee.pricePerKg, 0));
-      const item = { name: "انتخاب شما (God Mode)", grams, price: total, mix };
+      const item = { name: "انتخاب شما (God Mode)", grams, price: total };
       let cart = [];
       try { cart = JSON.parse(localStorage.getItem("duntala_cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
       cart.push({ items: [item], total, at: Date.now() });
@@ -2333,21 +2312,6 @@
           ],
         },
         {
-          slug: "god-mode",
-          name: "God Mode",
-          tag: "انتخاب مشتری",
-          ratioFa: "ترکیب ویژه دون طلا",
-          roastFa: "رست متوسط",
-          pricePerKg: 4600000,
-          oldPricePerKg: 5980000,
-          image: "god-mode.jpg",
-          tags: ["انتخاب مشتری", "ترکیب ویژه"],
-          description: [
-            "قهوه میکس God Mode ترکیب ویژه دون طلا و انتخاب مشتریان است. این میکس با دانه‌های منتخب و رست تازه تهیه می‌شود.",
-            "طعمی پر و متعادل دارد و برای کسانی است که دنبال یک فنجان خاص هستند.",
-          ],
-        },
-        {
           slug: "batman-100-robusta",
           name: "Batman",
           tag: "",
@@ -2590,7 +2554,7 @@
           const name = item.name || (product ? `قهوه میکس ${product.name}` : "قهوه");
           const attr = item.slug
             ? `${item.grind || ""} · ${item.grams ? toFa(item.grams) + " گرم" : ""} · تعداد ${toFa(item.qty || 1)}`
-            : `${toFa(item.grams || 0)} گرم${item.mix ? " · " + item.mix : ""}`;
+            : `${toFa(item.grams || 0)} گرم`;
           const qtyCell = item.slug
             ? `<div class="cart-qty"><button type="button" data-ei="${ei}" data-ii="${ii}" data-delta="-1" aria-label="کاهش">−</button><span>${toFa(item.qty || 1)}</span><button type="button" data-ei="${ei}" data-ii="${ii}" data-delta="1" aria-label="افزایش">+</button></div>`
             : `<span>${toFa(1)}</span>`;
@@ -2693,7 +2657,7 @@
         } catch (e) { return { name: "", mobile: "" }; }
       }
       function itemAttr(item) {
-        if (!item.slug) return `${toFa(item.grams || 0)} گرم${item.mix ? " · " + item.mix : ""}`;
+        if (!item.slug) return `${toFa(item.grams || 0)} گرم`;
         return `${item.grind || ""} · ${item.grams ? toFa(item.grams) + " گرم" : ""} · تعداد ${toFa(item.qty || 1)}`;
       }
       function itemName(item) {
@@ -2786,7 +2750,6 @@
               grams: item.grams || 0,
               qty: item.qty || 1,
               price: item.price || 0,
-              mix: item.mix || "",
             })),
             total: sums.total,
             shipping: sums.shipping,
