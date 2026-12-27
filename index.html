@@ -117,39 +117,28 @@
     }
     .silo-scroll { grid-area: scene; display: grid; place-items: center; min-width: 0; height: min(50vh, 540px); overflow: hidden; }
     .silos {
-      width: min(100%, 64.285714vh, 694.285714px); aspect-ratio: 9 / 7; position: relative; display: block; overflow: hidden; isolation: isolate; direction: ltr;
+      width: min(100%, 75vh, 810px); aspect-ratio: 3 / 2; position: relative; display: block; overflow: hidden; isolation: isolate; direction: ltr;
       border: 1px solid rgba(112,81,52,.28); border-radius: 10px;
-      background:
-        radial-gradient(ellipse at 18% 22%,rgba(255,255,255,.36),transparent 25%),
-        radial-gradient(ellipse at 86% 76%,rgba(146,102,64,.1),transparent 34%),
-        repeating-linear-gradient(2deg,rgba(94,68,46,.025) 0 1px,transparent 1px 5px),
-        linear-gradient(135deg,#d9c5a9,#ecdfc9 52%,#cfb596);
+      background: #efe6d6;
     }
     .concept-image { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .bean-flow-layer { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .bean-particle { stroke: rgba(42,25,16,.72); stroke-width: 1; filter: drop-shadow(0 1px 1px rgba(32,20,12,.32)); }
-    .silo-label-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-    .silo-label-overlay {
-      position: absolute; left: var(--silo-x); top: 18.4%; transform: translateX(-50%); width: 7.7%; height: 8.5%;
-      display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; padding: 2px;
-      border: 1px solid rgba(112,81,44,.78); background: rgba(248,240,222,.98); color: #39291e;
-      box-shadow: 0 1px 3px rgba(44,30,18,.18); text-align: center; direction: ltr;
-      font: 500 clamp(7px, 1.05vw, 11px)/1.04 Georgia, "Times New Roman", serif;
-    }
-    .silo-label-overlay.is-selected { border-color: #9c7038; background: #fff6e3; box-shadow: 0 0 0 2px rgba(167,122,62,.34), 0 1px 3px rgba(44,30,18,.18); }
-    .silo-label-overlay .label-roast { margin-top: 2px; font-size: .82em; text-transform: capitalize; }
     .silo-control {
-      position: absolute; z-index: 4; top: 3%; left: var(--silo-x); width: 9.32%; height: 60%; display: block;
-      transform: translateX(-50%); border: 1px solid transparent; border-radius: 30% 30% 12% 12%;
+      position: absolute; z-index: 4; top: 3.5%; left: var(--silo-x); width: 8%; height: 54.5%; display: block;
+      transform: translateX(-50%); border: 1px solid transparent; border-radius: 18% 18% 8% 8%;
       padding: 0; background: transparent; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
     }
-    .silo-control::after { content: ""; position: absolute; pointer-events: none; left: 12%; right: 12%; top: 43%; height: 33%; border-radius: 2px; background: var(--roast-tint); mix-blend-mode: multiply; opacity: .46; }
+    .silo-control:hover { border-color: rgba(138,99,54,.5); }
+    .silo-control.is-selected { border-color: rgba(156,112,56,.95); box-shadow: 0 0 0 2px rgba(167,122,62,.32); background: rgba(255,244,220,.14); }
     .silo-control:focus-visible { outline: 3px solid #a65f43; outline-offset: -3px; }
-    .silo-control.pouring { animation: silo-vibrate .085s linear infinite; }
-    .silo-hand { position: absolute; z-index: 5; left: 50%; top: 84%; width: 30px; height: 36px; opacity: 0; pointer-events: none; transform: translate(-50%,-50%); filter: drop-shadow(0 2px 2px rgba(45,28,16,.48)); transition: opacity .16s ease; }
+    .silo-hand { position: absolute; z-index: 5; left: 50%; top: 90.5%; width: 74%; aspect-ratio: 28 / 32; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) rotate(0deg); transform-origin: 50% 85%; filter: drop-shadow(0 2px 2px rgba(45,28,16,.5)); transition: opacity .16s ease; }
     .silo-hand svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .silo-control:hover .silo-hand, .silo-control:focus-visible .silo-hand { opacity: 1; }
-    .silo-control.pouring .silo-hand { opacity: 1; transform-origin: 70% 80%; animation: hand-twist .28s ease-in-out infinite alternate; }
+    .silo-control.turning .silo-hand { opacity: 1; animation: hand-twist .32s ease-in-out infinite; }
+    @keyframes hand-twist {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-27deg); }
+      50% { transform: translate(-50%, -50%) rotate(25deg); }
+    }
     .bucket-area { grid-area: details; display: flex; flex-direction: column; align-items: center; align-self: center; justify-self: stretch; position: relative; z-index: 2; width: 100%; }
     .bucket-readout { text-align: center; }
     .weight-field { position: relative; display: inline-flex; align-items: baseline; justify-content: center; gap: 5px; direction: rtl; }
@@ -198,16 +187,6 @@
     .footnote { text-align: center; color: #85786c; font-size: 11px; margin: 12px 0 0; }
     .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 30px; background: var(--dark); color: #fff; box-shadow: 0 8px 25px rgba(33,22,15,.28); font-size: 12px; transition: opacity .18s, transform .18s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
-    @keyframes silo-vibrate {
-      0%, 100% { transform: translateX(-50%) rotate(0); }
-      25% { transform: translateX(calc(-50% - 1px)) rotate(-.25deg); }
-      50% { transform: translateX(calc(-50% + 1px)) rotate(.25deg); }
-      75% { transform: translateX(calc(-50% - .5px)) rotate(-.12deg); }
-    }
-    @keyframes hand-twist {
-      from { transform: translate(-50%,-50%) rotate(-13deg); }
-      to { transform: translate(-50%,-50%) rotate(13deg); }
-    }
 
     /* Blends */
     .blends { padding: 54px 0 50px; }
@@ -624,24 +603,24 @@
       <div class="board" aria-label="دیوار تعاملی سیلوهای قهوه">
         <div class="silo-scroll" role="group" aria-label="سیلوهای قهوه؛ در صفحه‌های کوچک به طرفین اسکرول کنید">
           <div class="silos" id="silos">
-            <img class="concept-image" src="https://pub-b17e57bd543b479bafac2b7b8d1b4432.r2.dev/flow-studio-images/c0e1d59e-172b-422d-adab-45193513ebce/c5edce45-743f-492e-b20f-59c487ef9f54.webp" alt="طرح ده سیلو قهوه روی یک دیوار" draggable="false">
-            <svg class="bean-flow-layer" id="bean-flow-layer" viewBox="0 0 1000 778" preserveAspectRatio="none" aria-hidden="true">
+            <img class="concept-image" src="silos.jpg" alt="دیوار ده سیلوی قهوه با شیرهای برنجی که به یک سطل در وسط وصل است" draggable="false">
+            <svg class="bean-flow-layer" id="bean-flow-layer" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <pattern id="bean-pile" width="22" height="16" patternUnits="userSpaceOnUse">
-                  <rect width="22" height="16" fill="#3a2213"/>
-                  <ellipse cx="6" cy="5" rx="4.2" ry="2.8" fill="#6b4326"/>
-                  <ellipse cx="17" cy="6" rx="4.2" ry="2.8" fill="#553219"/>
-                  <ellipse cx="11" cy="12" rx="4.2" ry="2.8" fill="#7a4c2b"/>
-                  <ellipse cx="1" cy="13" rx="3.6" ry="2.4" fill="#4b2a15"/>
-                  <ellipse cx="21" cy="14" rx="3.6" ry="2.4" fill="#6b4326"/>
+                <pattern id="bean-pile" width="34" height="25" patternUnits="userSpaceOnUse">
+                  <rect width="34" height="25" fill="#3a2213"/>
+                  <ellipse cx="9" cy="8" rx="6.4" ry="4.3" fill="#6b4326"/>
+                  <ellipse cx="26" cy="9" rx="6.4" ry="4.3" fill="#553219"/>
+                  <ellipse cx="17" cy="18" rx="6.4" ry="4.3" fill="#7a4c2b"/>
+                  <ellipse cx="2" cy="20" rx="5.5" ry="3.7" fill="#4b2a15"/>
+                  <ellipse cx="32" cy="21" rx="5.5" ry="3.7" fill="#6b4326"/>
                 </pattern>
                 <radialGradient id="pile-shade" cx="50%" cy="35%" r="70%">
                   <stop offset="55%" stop-color="#000" stop-opacity="0"/>
                   <stop offset="100%" stop-color="#1a0e07" stop-opacity=".55"/>
                 </radialGradient>
               </defs>
-              <ellipse id="bucket-fill" cx="512" cy="590" rx="72" ry="0" fill="url(#bean-pile)"></ellipse>
-              <ellipse id="bucket-fill-shade" cx="512" cy="590" rx="72" ry="0" fill="url(#pile-shade)"></ellipse>
+              <ellipse id="bucket-fill" cx="764" cy="810" rx="112" ry="0" fill="url(#bean-pile)"></ellipse>
+              <ellipse id="bucket-fill-shade" cx="764" cy="810" rx="112" ry="0" fill="url(#pile-shade)"></ellipse>
               <g id="bean-particles"></g>
             </svg>
           </div>
@@ -986,10 +965,26 @@
 
     const siloHost = document.getElementById("silos");
     const beanParticles = document.getElementById("bean-particles");
-    const labelLayer = document.createElement("div");
-    labelLayer.className = "silo-label-layer";
-    labelLayer.setAttribute("aria-hidden", "true");
-    siloHost.appendChild(labelLayer);
+    // Geometry of the silo wall image (1536 x 1024): silo centres in image pixels.
+    const SILO_W = 1536;
+    const SILO_H = 1024;
+    const SILO_CENTERS = [160, 294, 430, 565, 700, 833, 966, 1101, 1238, 1369];
+    const BUCKET_X = 764;
+    const siloCenterX = (index) => SILO_CENTERS[index] ?? (160 + index * 134.4);
+    // Bean path for each silo, traced along the brass pipe in the image (viewBox 1536 x 1024).
+    const SILO_PATHS = [
+      "M 166.0 592.0 C 166.9 594.4 169.2 601.9 171.3 606.7 C 173.4 611.4 175.9 616.0 178.7 620.4 C 181.5 624.8 184.8 629.0 188.2 633.0 C 191.6 637.0 195.3 640.9 199.0 644.7 C 202.8 648.4 206.7 652.0 210.7 655.4 C 214.7 658.8 219.0 662.0 223.2 665.1 C 227.4 668.2 231.9 671.1 236.1 674.0 C 240.3 676.8 244.5 679.7 248.4 682.2 C 252.3 684.8 255.9 687.1 259.7 689.1 C 263.4 691.1 267.2 692.5 271.0 694.1 C 274.9 695.8 279.1 697.3 282.9 698.9 C 286.7 700.6 290.4 702.6 294.0 704.0 C 297.6 705.5 300.8 706.7 304.6 707.6 C 308.4 708.4 312.3 708.6 316.7 709.3 C 321.0 709.9 326.0 710.5 330.7 711.5 C 335.4 712.4 340.5 713.8 345.0 715.0 C 349.6 716.1 353.8 717.4 358.1 718.4 C 362.4 719.3 366.3 720.0 370.6 720.6 C 375.0 721.2 379.6 721.6 384.5 722.1 C 389.3 722.6 394.6 723.2 399.7 723.8 C 404.9 724.4 410.2 725.2 415.5 725.9 C 420.7 726.6 426.0 727.4 431.3 728.2 C 436.5 729.0 441.8 729.8 447.0 730.6 C 452.3 731.3 457.5 732.1 462.8 732.8 C 468.1 733.6 473.3 734.3 478.6 735.0 C 483.8 735.8 489.1 736.6 494.3 737.4 C 499.6 738.3 504.8 739.2 510.0 740.1 C 515.3 741.1 520.5 742.1 525.7 743.2 C 530.9 744.2 536.1 745.3 541.3 746.5 C 546.5 747.7 551.6 748.9 556.7 750.3 C 561.9 751.6 566.9 753.0 572.0 754.6 C 577.0 756.1 582.1 757.8 587.0 759.7 C 592.0 761.5 596.9 763.6 601.7 765.6 C 606.6 767.6 611.3 769.8 616.0 771.7 C 620.7 773.6 625.4 775.4 630.0 777.1 C 634.7 778.9 639.5 780.3 643.9 782.2 C 648.2 784.2 652.7 786.3 656.1 788.6 C 659.4 790.9 662.1 793.6 664.1 796.0 C 666.1 798.4 667.4 801.8 668.0 803.0", // 568 px
+      "M 311.5 592.0 C 312.2 594.4 313.9 601.9 315.9 606.3 C 318.0 610.8 320.7 615.0 323.7 618.9 C 326.6 622.7 330.4 626.2 333.5 629.5 C 336.6 632.8 339.7 635.9 342.5 638.7 C 345.3 641.5 347.5 644.0 350.3 646.3 C 353.1 648.6 356.0 650.4 359.2 652.4 C 362.4 654.4 366.0 656.2 369.6 658.2 C 373.1 660.2 376.8 662.5 380.4 664.4 C 384.1 666.4 387.9 668.2 391.7 669.9 C 395.5 671.7 399.5 673.2 403.2 674.8 C 406.9 676.5 410.4 678.4 413.8 680.0 C 417.1 681.5 420.2 682.9 423.5 684.0 C 426.9 685.2 430.1 685.9 433.7 686.7 C 437.3 687.6 440.9 688.3 445.0 689.1 C 449.1 689.8 453.6 690.5 458.2 691.4 C 462.8 692.3 467.9 693.2 472.7 694.5 C 477.4 695.7 482.2 697.4 486.6 698.7 C 491.1 700.1 495.2 701.5 499.5 702.6 C 503.7 703.7 507.8 704.3 512.0 705.4 C 516.2 706.4 520.5 707.6 524.7 708.8 C 528.8 710.0 532.8 711.6 537.0 712.7 C 541.2 713.9 545.4 714.6 549.9 715.7 C 554.4 716.7 559.3 717.6 564.1 719.0 C 568.9 720.4 574.0 722.2 578.9 724.1 C 583.8 726.0 588.8 728.2 593.5 730.4 C 598.2 732.7 603.0 735.1 607.3 737.7 C 611.7 740.2 615.7 743.1 619.6 745.8 C 623.4 748.5 626.9 751.3 630.6 754.1 C 634.3 756.8 638.0 759.2 641.7 762.2 C 645.5 765.1 649.5 768.2 653.0 771.7 C 656.4 775.2 659.9 779.3 662.5 783.0 C 665.1 786.6 667.1 790.5 668.7 793.8 C 670.2 797.1 671.2 801.5 671.7 803.0", // 437 px
+      "M 448.5 592.0 C 449.2 594.4 450.9 601.8 452.8 606.2 C 454.7 610.5 457.3 614.5 459.9 618.1 C 462.6 621.7 465.9 624.7 468.8 627.6 C 471.7 630.5 474.4 633.2 477.4 635.6 C 480.4 638.1 483.3 640.3 487.0 642.2 C 490.6 644.2 494.8 645.6 499.1 647.4 C 503.3 649.2 508.2 650.9 512.5 653.1 C 516.8 655.2 521.1 657.8 524.9 660.1 C 528.8 662.4 532.2 664.8 535.6 666.8 C 539.0 668.7 542.0 670.4 545.3 672.0 C 548.7 673.6 551.9 675.0 555.6 676.5 C 559.3 678.0 563.4 679.3 567.7 680.9 C 572.0 682.5 576.8 684.3 581.4 686.3 C 586.1 688.4 590.9 690.7 595.6 693.2 C 600.3 695.6 604.9 698.2 609.5 700.9 C 614.1 703.6 618.6 706.3 623.0 709.3 C 627.4 712.3 631.7 715.4 635.8 718.6 C 640.0 721.9 644.1 725.3 648.0 728.8 C 652.0 732.3 655.9 736.0 659.6 739.8 C 663.3 743.5 666.8 747.5 670.2 751.5 C 673.6 755.6 676.9 759.8 679.9 764.1 C 682.9 768.5 685.8 773.0 688.1 777.4 C 690.3 781.8 692.2 786.2 693.6 790.5 C 695.0 794.8 696.0 800.9 696.5 803.0", // 339 px
+      "M 577.0 592.0 C 578.2 594.2 581.5 601.2 584.2 605.5 C 587.0 609.8 590.3 613.8 593.6 617.8 C 596.9 621.7 600.8 625.4 604.0 629.1 C 607.2 632.8 610.2 636.5 612.9 639.8 C 615.6 643.1 617.5 646.3 620.0 648.9 C 622.4 651.6 624.7 653.5 627.5 655.7 C 630.4 657.8 633.6 659.4 637.1 661.7 C 640.5 664.1 644.3 666.6 648.1 669.6 C 651.8 672.6 655.7 676.1 659.5 679.7 C 663.2 683.3 666.9 687.2 670.4 691.2 C 673.9 695.1 677.3 699.2 680.5 703.4 C 683.7 707.6 686.7 711.9 689.5 716.4 C 692.4 720.8 695.0 725.4 697.6 730.1 C 700.1 734.7 702.5 739.5 704.8 744.3 C 707.1 749.1 709.3 754.0 711.2 758.9 C 713.1 763.8 714.9 768.9 716.3 773.8 C 717.7 778.8 718.8 783.7 719.6 788.6 C 720.5 793.5 721.2 800.6 721.5 803.0", // 263 px
+      "M 703.0 592.0 C 703.6 594.6 705.4 602.4 706.7 607.5 C 708.0 612.7 709.4 617.8 710.9 622.9 C 712.3 628.0 713.9 633.1 715.5 638.2 C 717.1 643.3 718.8 648.3 720.4 653.4 C 722.1 658.4 723.8 663.4 725.4 668.5 C 726.9 673.6 728.5 678.6 730.0 683.8 C 731.5 688.9 732.8 694.0 734.1 699.1 C 735.4 704.3 736.6 709.5 737.7 714.6 C 738.8 719.8 739.9 725.0 740.8 730.2 C 741.8 735.4 742.7 740.6 743.6 745.8 C 744.4 751.0 745.2 756.4 745.8 761.6 C 746.5 766.8 747.1 772.1 747.6 777.0 C 748.1 781.9 748.5 786.6 748.8 791.0 C 749.1 795.3 749.3 801.0 749.4 803.0", // 217 px
+      "M 829.0 592.0 C 828.4 594.6 826.6 602.3 825.3 607.4 C 824.0 612.5 822.6 617.7 821.1 622.7 C 819.6 627.8 817.9 632.9 816.2 637.9 C 814.5 642.9 812.7 647.9 810.9 652.9 C 809.2 657.9 807.4 662.9 805.7 668.0 C 804.1 673.0 802.4 678.0 800.9 683.1 C 799.4 688.2 797.9 693.3 796.5 698.4 C 795.1 703.5 793.8 708.7 792.7 713.8 C 791.5 719.0 790.5 724.2 789.6 729.4 C 788.7 734.6 788.0 739.9 787.3 745.1 C 786.6 750.4 785.9 755.7 785.3 760.9 C 784.8 766.2 784.2 771.5 783.8 776.4 C 783.3 781.4 783.0 786.1 782.7 790.6 C 782.4 795.0 782.2 800.9 782.1 803.0", // 217 px
+      "M 953.0 592.0 C 951.9 594.3 948.8 601.2 946.1 605.5 C 943.4 609.8 940.3 613.8 936.9 617.7 C 933.5 621.6 929.6 625.2 925.8 628.9 C 922.0 632.6 918.0 636.2 914.1 639.8 C 910.2 643.4 906.2 646.9 902.3 650.5 C 898.4 654.1 894.4 657.6 890.5 661.2 C 886.6 664.8 882.7 668.4 879.0 672.2 C 875.2 675.9 871.5 679.7 867.9 683.6 C 864.4 687.5 860.9 691.4 857.5 695.5 C 854.1 699.5 850.9 703.7 847.8 708.0 C 844.7 712.2 841.7 716.6 838.9 721.1 C 836.1 725.6 833.5 730.2 831.0 734.8 C 828.6 739.5 826.2 744.3 824.1 749.1 C 822.0 753.9 820.0 758.8 818.3 763.7 C 816.6 768.6 815.2 773.7 814.0 778.4 C 812.8 783.0 812.0 787.6 811.3 791.7 C 810.7 795.8 810.2 801.1 810.0 803.0", // 261 px
+      "M 1087.0 592.0 C 1085.6 594.1 1081.9 600.7 1078.9 604.7 C 1075.8 608.7 1072.2 612.5 1068.6 616.1 C 1065.0 619.7 1060.8 623.0 1057.1 626.3 C 1053.5 629.6 1049.9 632.9 1046.5 635.8 C 1043.1 638.8 1040.1 641.5 1036.8 644.0 C 1033.6 646.5 1030.4 648.7 1027.0 650.8 C 1023.5 652.9 1020.0 654.8 1016.2 656.7 C 1012.3 658.5 1008.1 659.9 1003.7 661.7 C 999.4 663.4 994.6 665.2 990.2 667.3 C 985.8 669.4 981.5 672.0 977.4 674.2 C 973.4 676.4 969.7 678.7 965.7 680.6 C 961.8 682.5 957.8 683.9 953.5 685.7 C 949.2 687.4 944.6 689.0 940.0 691.1 C 935.5 693.1 930.7 695.5 926.1 698.0 C 921.5 700.5 916.9 703.2 912.4 706.0 C 908.0 708.8 903.6 711.7 899.2 714.8 C 894.9 717.8 890.7 721.0 886.6 724.4 C 882.5 727.7 878.4 731.1 874.6 734.8 C 870.8 738.4 867.1 742.2 863.7 746.2 C 860.2 750.2 857.0 754.4 854.0 758.8 C 851.1 763.2 848.3 767.9 846.0 772.4 C 843.7 776.9 841.7 781.9 840.3 786.0 C 838.8 790.0 838.0 793.8 837.3 796.6 C 836.6 799.4 836.4 801.9 836.2 803.0", // 339 px
+      "M 1240.0 592.0 C 1237.7 593.2 1230.5 596.6 1226.0 599.3 C 1221.5 602.1 1217.2 605.0 1213.1 608.3 C 1209.0 611.5 1205.3 615.3 1201.5 618.9 C 1197.7 622.5 1194.0 626.4 1190.1 629.9 C 1186.2 633.4 1182.0 636.8 1177.9 640.1 C 1173.9 643.3 1169.4 646.3 1165.6 649.2 C 1161.8 652.2 1158.2 655.1 1155.1 657.7 C 1152.0 660.3 1149.7 662.9 1146.9 664.9 C 1144.1 666.9 1141.6 668.6 1138.3 670.0 C 1135.0 671.4 1131.1 672.2 1127.0 673.3 C 1122.8 674.5 1118.0 675.6 1113.3 677.0 C 1108.6 678.4 1103.5 680.0 1098.6 681.8 C 1093.8 683.5 1088.7 685.4 1084.1 687.4 C 1079.4 689.3 1074.9 691.5 1070.6 693.3 C 1066.2 695.0 1062.3 696.8 1057.9 698.0 C 1053.6 699.2 1049.2 699.8 1044.5 700.7 C 1039.9 701.5 1034.8 702.0 1029.8 702.9 C 1024.8 703.8 1019.6 704.9 1014.4 706.1 C 1009.3 707.3 1004.2 708.6 999.1 710.0 C 993.9 711.4 988.9 712.8 983.8 714.4 C 978.7 715.9 973.7 717.5 968.7 719.2 C 963.7 720.9 958.7 722.7 953.7 724.5 C 948.8 726.4 943.8 728.4 939.0 730.5 C 934.2 732.6 929.4 734.9 924.9 737.2 C 920.5 739.5 916.3 741.9 912.3 744.3 C 908.3 746.8 904.7 749.2 900.9 751.8 C 897.1 754.4 893.2 756.9 889.4 760.0 C 885.7 763.0 881.6 766.3 878.2 769.9 C 874.8 773.5 871.4 777.7 868.8 781.5 C 866.3 785.3 864.4 789.3 862.9 792.9 C 861.4 796.5 860.5 801.3 860.0 803.0", // 449 px
+      "M 1358.5 592.0 C 1357.6 594.4 1355.4 601.8 1353.2 606.4 C 1351.0 611.0 1348.4 615.5 1345.3 619.7 C 1342.3 623.9 1338.7 627.8 1335.1 631.6 C 1331.4 635.5 1327.5 639.2 1323.6 642.8 C 1319.7 646.3 1315.7 649.8 1311.5 653.2 C 1307.4 656.5 1303.1 659.7 1298.8 662.7 C 1294.4 665.7 1289.9 668.5 1285.4 671.3 C 1280.8 674.0 1276.2 676.6 1271.5 679.0 C 1266.8 681.5 1262.1 683.8 1257.3 686.0 C 1252.5 688.3 1247.6 690.3 1242.7 692.3 C 1237.8 694.3 1232.8 696.2 1227.8 697.9 C 1222.8 699.7 1217.8 701.3 1212.7 702.8 C 1207.6 704.4 1202.5 705.8 1197.4 707.2 C 1192.2 708.6 1187.1 709.9 1181.9 711.2 C 1176.7 712.5 1171.6 713.7 1166.4 714.9 C 1161.2 716.0 1156.0 717.1 1150.8 718.2 C 1145.6 719.3 1140.4 720.3 1135.2 721.3 C 1130.0 722.3 1124.8 723.3 1119.5 724.3 C 1114.3 725.3 1109.1 726.2 1103.9 727.1 C 1098.6 728.0 1093.4 728.8 1088.2 729.7 C 1082.9 730.6 1077.7 731.4 1072.5 732.3 C 1067.3 733.1 1062.0 734.0 1056.8 734.8 C 1051.6 735.7 1046.3 736.5 1041.1 737.4 C 1035.8 738.2 1030.6 739.1 1025.3 740.0 C 1020.1 740.9 1014.9 741.8 1009.7 742.8 C 1004.5 743.8 999.2 744.8 994.1 746.0 C 988.9 747.1 983.7 748.3 978.5 749.6 C 973.4 750.9 968.3 752.3 963.2 753.8 C 958.1 755.3 953.1 756.9 948.1 758.7 C 943.1 760.4 938.1 762.3 933.3 764.4 C 928.4 766.4 923.6 768.7 918.8 770.9 C 914.0 773.1 909.2 775.4 904.3 777.5 C 899.5 779.5 894.4 781.4 889.6 783.2 C 884.8 785.0 879.6 786.5 875.6 788.5 C 871.6 790.5 868.0 792.5 865.4 794.9 C 862.8 797.4 860.9 801.7 860.0 803.0", // 561 px
+    ];
+    const SILO_LENGTHS = [568, 437, 339, 263, 217, 217, 261, 339, 449, 561];
     const amountEl = document.getElementById("weight");
     const amountMirror = document.getElementById("weight-mirror");
     const bucket = document.getElementById("bucket");
@@ -999,7 +994,7 @@
     let manualStart = 0;
     const MANUAL_MAX_GRAMS = 5000;
     function paintBucketFill() {
-      const ry = grams > 0 ? (2 + Math.min(1, grams / 250) * 16) : 0;
+      const ry = grams > 0 ? (2 + Math.min(1, grams / 250) * 8) : 0;
       [bucketFill, bucketFillShade].forEach((el) => { if (el) el.setAttribute("ry", ry.toFixed(1)); });
     }
     function layoutAmountInput() {
@@ -1028,7 +1023,6 @@
         el.classList.toggle("is-selected", on);
         el.setAttribute("aria-pressed", String(on));
       });
-      labelLayer.querySelectorAll(".silo-label-overlay").forEach((el, i) => el.classList.toggle("is-selected", i === index));
       const coffee = coffees[index];
       document.getElementById("selection-eyebrow").textContent = eyebrow || "آخرین قهوه ریخته‌شده";
       document.getElementById("selection-name").textContent = coffee.originFa;
@@ -1084,6 +1078,23 @@
     let suppressClick = 0;
     let flowVersion = 0;
     const pressStates = new WeakMap();
+    const handTimers = new WeakMap();
+    function twistHand(button, duration) {
+      window.clearTimeout(handTimers.get(button));
+      handTimers.delete(button);
+      button.classList.add("turning");
+      if (duration > 0) {
+        handTimers.set(button, window.setTimeout(() => {
+          handTimers.delete(button);
+          if (!button.classList.contains("pouring")) button.classList.remove("turning");
+        }, duration));
+      }
+    }
+    function hideHand(button) {
+      window.clearTimeout(handTimers.get(button));
+      handTimers.delete(button);
+      button.classList.remove("turning");
+    }
 
     // Sound: a bean clink on tap, a soft stream noise and a bean patter into the bucket while holding.
     let audioContext, soundOut, noiseBuffer, pourNoiseSource, pourNoiseGain, clinkTimer, pourActive = false;
@@ -1304,17 +1315,17 @@
       const k = (.85 + Math.random() * .3).toFixed(2);
       shape.setAttribute("transform", `scale(${k}) rotate(${Math.round(Math.random() * 360)})`);
       const body = document.createElementNS(svgNS, "ellipse");
-      body.setAttribute("rx", "6.2");
-      body.setAttribute("ry", "4.2");
+      body.setAttribute("rx", "9.4");
+      body.setAttribute("ry", "6.4");
       body.setAttribute("fill", color);
       body.setAttribute("stroke", "rgba(32,19,11,.6)");
-      body.setAttribute("stroke-width", ".7");
+      body.setAttribute("stroke-width", "1.1");
       const crease = document.createElementNS(svgNS, "path");
-      crease.setAttribute("d", "M -4.9 0 C -1.9 -2 1.9 2 4.9 0");
+      crease.setAttribute("d", "M -7.4 0 C -2.9 -3 2.9 3 7.4 0");
       crease.setAttribute("fill", "none");
       crease.setAttribute("stroke", "#2b1a10");
       crease.setAttribute("stroke-opacity", ".72");
-      crease.setAttribute("stroke-width", ".9");
+      crease.setAttribute("stroke-width", "1.4");
       crease.setAttribute("stroke-linecap", "round");
       shape.append(body, crease);
       bean.appendChild(shape);
@@ -1322,9 +1333,11 @@
     }
 
     function beanPath(index) {
-      const sx = 87 + index * 93.2;
-      const bend = (512 + (sx - 512) * .22).toFixed(1);
-      return `M ${sx.toFixed(1)} 428 C ${sx.toFixed(1)} 462 ${bend} 472 512 524 L 512 582`;
+      // Traced from the valve nozzle along the brass pipe of that silo into the bucket mouth.
+      return SILO_PATHS[index] || SILO_PATHS[0];
+    }
+    function beanLength(index) {
+      return SILO_LENGTHS[index] || SILO_LENGTHS[0];
     }
 
     function showBeanFlow(index, stream) {
@@ -1333,11 +1346,10 @@
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const coffee = coffees[index];
       const color = coffee.roast === "Light roast" ? "#9b683c" : coffee.roast === "Dark roast" ? "#3a2116" : "#67402a";
-      const sx = 87 + index * 93.2;
-      const dx = Math.abs(512 - sx);
-      const travel = stream ? .72 + (dx / 1000) * .95 : .62 + (dx / 1000) * .85;
+      const length = beanLength(index);
+      const travel = stream ? length / 320 : length / 430;
       const path = beanPath(index);
-      const count = stream ? 26 : 2;
+      const count = stream ? Math.min(30, Math.max(8, Math.round(length / 21))) : 2;
       for (let i = 0; i < count; i++) {
         const bean = makeBean(color);
         const motion = document.createElementNS(svgNS, "animateMotion");
@@ -1443,6 +1455,7 @@
         state.held = true;
         state.startedAt = performance.now();
         button.classList.add("pouring");
+        twistHand(button, 0);
         showBeanFlow(index, true);
         startPourSound();
         showToast(`ریزش با سرعت ۵ گرم در ثانیه · ${coffees[index].originFa}`);
@@ -1471,6 +1484,7 @@
         addCoffee(index, 1, true);
         showBeanFlow(index, false);
         playClink(.7);
+        twistHand(button, 650);
       } else {
         window.cancelAnimationFrame(state.frame);
         const target = Math.floor(((performance.now() - state.startedAt) / 1000) * POUR_RATE);
@@ -1484,6 +1498,7 @@
           state.added = 1;
         }
         button.classList.remove("pouring");
+        twistHand(button, 650);
         showBeanFlow(index, false);
         if (!siloHost.querySelector(".silo-control.pouring")) stopPourSound();
         showToast(`+${fmt(state.added)} گرم · ${coffees[index].originFa}`);
@@ -1501,23 +1516,17 @@
         showBeanFlow(state.index, false);
         if (!siloHost.querySelector(".silo-control.pouring")) stopPourSound();
       }
+      hideHand(button);
       pressStates.delete(button);
     }
 
     coffees.forEach((coffee, index) => {
-      const siloX = `${8.7 + index * 9.32}%`;
-
-      const label = document.createElement("div");
-      label.className = "silo-label-overlay";
-      label.style.setProperty("--silo-x", siloX);
-      label.innerHTML = `<span>${coffee.typeFa}</span><span>${coffee.originFa}</span><span class="label-roast">${coffee.roastFa}</span>`;
-      labelLayer.appendChild(label);
+      const siloX = `${(siloCenterX(index) / SILO_W * 100).toFixed(2)}%`;
 
       const button = document.createElement("button");
       button.type = "button";
       button.className = "silo-control";
       button.style.setProperty("--silo-x", siloX);
-      button.style.setProperty("--roast-tint", coffee.roast === "Light roast" ? "#d8a85f" : coffee.roast === "Dark roast" ? "#3a2016" : "#94552f");
       button.setAttribute("aria-label", `${coffee.originFa}، ${coffee.typeFa}، ${coffee.roastFa}. برای ریختن ۱ گرم بزنید، یا برای ریختن ۵ گرم در ثانیه نگه دارید.`);
       button.setAttribute("aria-pressed", "false");
       button.innerHTML = `<span class="sr-only">${coffee.originFa}</span><span class="silo-hand" aria-hidden="true"><svg viewBox="0 0 28 32"><path d="M11.2 30c-1.8 0-3.4-.7-4.7-2L2.7 24a2.1 2.1 0 0 1 3-3l3.2 2.7V8.1a2.4 2.4 0 1 1 4.8 0v9.1h.8v-12a2.4 2.4 0 1 1 4.8 0v12h.8v-8a2.4 2.4 0 1 1 4.8 0v9.5l1-1.5a2.4 2.4 0 0 1 4 2.6l-4.7 8.1a5.2 5.2 0 0 1-4.5 2.6z" fill="#f2dfbd" stroke="#513722" stroke-width="1.7" stroke-linejoin="round" transform="translate(-2 -2) scale(.9)"/></svg></span>`;
@@ -1536,6 +1545,7 @@
         addCoffee(index, 1, true);
         showBeanFlow(index, false);
         playClink(.7);
+        twistHand(button, 650);
       });
       button.addEventListener("keydown", (event) => {
         if (event.key !== " " && event.key !== "Enter") return;
@@ -1566,10 +1576,10 @@
       paintBucket();
       document.querySelectorAll(".silo-control").forEach((el) => {
         cancelPress(el);
+        hideHand(el);
         el.classList.remove("is-selected", "pouring");
         el.setAttribute("aria-pressed", "false");
       });
-      labelLayer.querySelectorAll(".silo-label-overlay").forEach((el) => el.classList.remove("is-selected"));
       flowVersion++;
       beanParticles.replaceChildren();
       stopPourSound();
