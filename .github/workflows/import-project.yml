@@ -1,0 +1,32 @@
+name: Import project files
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch latest files from preview
+        run: |
+          set -e
+          BASE="https://duntala-shop-demo-tizw3a-preview.freebuff.site"
+          curl -fsSL "$BASE/duntala-shop.html" -o duntala-shop.html
+          cp duntala-shop.html index.html
+          curl -fsSL "$BASE/bean%20project.html" -o "bean project.html"
+          for f in duntala-timeline.jpg duntala-logo.png happiness.jpg harmony.jpg lover.jpg god-mode.jpg red-hulk.jpg batman.jpg silos.jpg silo-bg.jpg; do
+            curl -fsSL "$BASE/$f" -o "$f"
+          done
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/import-project.yml
+          git add -A
+          git diff --cached --quiet || git commit -m "Update site files from preview"
+          git push
