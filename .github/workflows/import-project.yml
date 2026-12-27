@@ -1,0 +1,30 @@
+name: Import site files
+on:
+  push:
+    branches: [main]
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch files from preview
+        run: |
+          set -euo pipefail
+          BASE="https://duntala-shop-demo-tizw3a-preview.freebuff.site"
+          curl -fsSL "$BASE/duntala-shop" -o duntala-shop.html
+          cp duntala-shop.html index.html
+          for f in "bean project.html" "duntala-timeline.jpg" "duntala-logo.png" "happiness.jpg" "harmony.jpg" "lover.jpg" "god-mode.jpg" "red-hulk.jpg" "batman.jpg" "silos.jpg"; do
+            url="$BASE/$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$f")"
+            curl -fsSL "$url" -o "$f"
+          done
+          rm -f .github/workflows/import-project.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update site files from preview"; git push; fi
