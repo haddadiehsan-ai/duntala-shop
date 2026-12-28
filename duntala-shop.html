@@ -192,6 +192,8 @@
     .footnote { text-align: center; color: #85786c; font-size: 11px; margin: 12px 0 0; }
     .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 30px; background: var(--dark); color: #fff; box-shadow: 0 8px 25px rgba(33,22,15,.28); font-size: 12px; transition: opacity .18s, transform .18s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .toast.toast-error { background: #b3261e; }
+    img.img-missing { background: #eee7dc; color: #8d8174; font-size: 12px; line-height: 1.8; padding: 10px; object-fit: contain; }
 
     /* Blends */
     .blends { padding: 54px 0 50px; }
@@ -991,6 +993,62 @@
   </div>
 
   <script>
+    (function () {
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      let lastErrorAt = 0;
+      window.duntalaToast = function (message, isError) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.toggle("toast-error", !!isError);
+        toastEl.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove("show", "toast-error");
+        }, isError ? 4000 : 1500);
+      };
+      window.showAppError = function (message) {
+        const now = Date.now();
+        if (now - lastErrorAt < 2500) return;
+        lastErrorAt = now;
+        window.duntalaToast(message, true);
+      };
+      window.addEventListener("error", (event) => {
+        const target = event.target;
+        if (target && target.tagName === "IMG") {
+          target.classList.add("img-missing");
+          return;
+        }
+        window.showAppError("خطایی رخ داد. صفحه را دوباره بارگذاری کنید.");
+      }, true);
+      window.addEventListener("unhandledrejection", () => {
+        window.showAppError("خطایی رخ داد. صفحه را دوباره بارگذاری کنید.");
+      });
+      window.storageOK = (function () {
+        try {
+          const key = "__duntala_test__";
+          window.localStorage.setItem(key, "1");
+          window.localStorage.removeItem(key);
+          return true;
+        } catch (e) { return false; }
+      })();
+      window.saveCart = function (cart) {
+        try {
+          window.localStorage.setItem("duntala_cart", JSON.stringify(cart));
+          return true;
+        } catch (e) {
+          window.showAppError("ذخیره نشد. حافظه مرورگر در دسترس نیست.");
+          return false;
+        }
+      };
+      if (!window.storageOK) {
+        window.addEventListener("DOMContentLoaded", () => {
+          window.setTimeout(() => window.showAppError("حافظه مرورگر در دسترس نیست. سبد خرید و ورود ذخیره نمی‌شود."), 600);
+        });
+      }
+    })();
+  </script>
+  <script>
     const svgNS = "http://www.w3.org/2000/svg";
     const coffees = [
       { type: "Arabica", origin: "Ethiopia", originFa: "اتیوپی", typeFa: "عربیکا", roast: "Light roast", roastFa: "رست روشن", pricePerKg: 6000000 },
@@ -1417,6 +1475,7 @@
     }
 
     function showToast(message) {
+      if (typeof window.duntalaToast === "function") { window.duntalaToast(message, false); return; }
       toast.textContent = message;
       toast.classList.add("show");
       window.clearTimeout(toastTimer);
@@ -1532,7 +1591,8 @@
       let cart = [];
       try { cart = JSON.parse(localStorage.getItem("duntala_cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
       cart.push({ items: [item], total, at: Date.now() });
-      try { localStorage.setItem("duntala_cart", JSON.stringify(cart)); } catch (e) {}
+      const saved = typeof window.saveCart === "function" ? window.saveCart(cart) : false;
+      if (!saved) return;
       showToast("قهوه‌های سطل به سبد خرید اضافه شد");
       if (typeof window.updateDuntalaCartCount === "function") window.updateDuntalaCartCount();
     });
@@ -1800,18 +1860,22 @@
       }
 
       function saveUsers(users) {
-        try { window.localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+        try { window.localStorage.setItem(USERS_KEY, JSON.stringify(users)); return true; } catch (e) { return false; }
       }
 
       function getSession() {
-        try { return window.localStorage.getItem(SESSION_KEY); } catch (e) { return null; }
+        try {
+          const mobile = window.localStorage.getItem(SESSION_KEY);
+          return mobile && /^09\d{9}$/.test(mobile) ? mobile : null;
+        } catch (e) { return null; }
       }
 
       function setSession(mobile) {
         try {
           if (mobile) window.localStorage.setItem(SESSION_KEY, mobile);
           else window.localStorage.removeItem(SESSION_KEY);
-        } catch (e) {}
+          return true;
+        } catch (e) { return false; }
       }
 
       function render() {
@@ -1873,9 +1937,10 @@
 
       authLogout.addEventListener("click", (event) => {
         event.preventDefault();
-        setSession(null);
+        const ok = setSession(null);
         render();
-        flash("از حساب خارج شدید");
+        if (ok) flash("از حساب خارج شدید");
+        else flash("خارج نشدید. حافظه مرورگر در دسترس نیست.");
       });
 
       document.getElementById("auth-close").addEventListener("click", closeModal);
@@ -1942,6 +2007,7 @@
       let timerId = null;
 
       function flash(message) {
+        if (typeof window.duntalaToast === "function") { window.duntalaToast(message, false); return; }
         toastEl.textContent = message;
         toastEl.classList.add("show");
         window.clearTimeout(toastTimer);
@@ -1968,18 +2034,22 @@
       }
 
       function saveUsers(users) {
-        try { window.localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+        try { window.localStorage.setItem(USERS_KEY, JSON.stringify(users)); return true; } catch (e) { return false; }
       }
 
       function getSession() {
-        try { return window.localStorage.getItem(SESSION_KEY); } catch (e) { return null; }
+        try {
+          const mobile = window.localStorage.getItem(SESSION_KEY);
+          return mobile && /^09\d{9}$/.test(mobile) ? mobile : null;
+        } catch (e) { return null; }
       }
 
       function setSession(mobile) {
         try {
           if (mobile) window.localStorage.setItem(SESSION_KEY, mobile);
           else window.localStorage.removeItem(SESSION_KEY);
-        } catch (e) {}
+          return true;
+        } catch (e) { return false; }
       }
 
       function render() {
@@ -2138,8 +2208,9 @@
         let family = "";
         if (flow === "register") {
           const nameInput = document.getElementById("auth-reg-name");
-          family = document.getElementById("auth-reg-family").value.trim();
-          name = nameInput.value.trim();
+          const clean = (value) => value.trim().replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").slice(0, 50);
+          family = clean(document.getElementById("auth-reg-family").value);
+          name = clean(nameInput.value);
           if (name.length < 2) {
             nameInput.closest(".auth-control").classList.add("is-invalid");
             setAlert(flow, "phone", "لطفاً نام خود را وارد کنید.");
@@ -2154,7 +2225,7 @@
           setAlert(flow, "phone", "حسابی با این شماره پیدا نشد. اول ثبت نام کنید.");
           return;
         }
-        pending = { flow: flow, mobile: mobile, name: name, family: family, code: randomCode() };
+        pending = { flow: flow, mobile: mobile, name: name, family: family, code: randomCode(), tries: 0 };
         const view = viewFor(flow);
         view.querySelectorAll(".auth-phone").forEach((el) => { el.textContent = mobile; });
         const demo = view.querySelector("[data-demo-code]");
@@ -2180,10 +2251,20 @@
           return;
         }
         if (code !== pending.code) {
-          setAlert(flow, "code", "کد تایید درست نیست. دوباره تلاش کنید.");
+          pending.tries += 1;
           input.value = "";
           paintOtp(flow);
           otpHost.classList.add("is-invalid");
+          if (pending.tries >= 5) {
+            pending = null;
+            stopTimer();
+            showStep(flow, "phone");
+            setAlert(flow, "phone", "تعداد تلاش‌ها زیاد بود. دوباره کد تایید بگیرید.");
+            const phoneInput = stepForm(flow, "phone").querySelector(".auth-input-phone");
+            if (phoneInput) phoneInput.focus();
+            return;
+          }
+          setAlert(flow, "code", "کد تایید درست نیست. دوباره تلاش کنید.");
           input.focus();
           return;
         }
@@ -2191,14 +2272,19 @@
         if (flow === "register") {
           const fullName = (pending.name + " " + pending.family).trim();
           users[pending.mobile] = { name: fullName };
-          saveUsers(users);
-          setSession(pending.mobile);
+          if (!saveUsers(users) || !setSession(pending.mobile)) {
+            setAlert(flow, "code", "ذخیره نشد. حافظه مرورگر در دسترس نیست.");
+            return;
+          }
           closeModal();
           render();
           flash("ثبت نام انجام شد. خوش آمدید، " + fullName);
         } else {
           const user = users[pending.mobile];
-          setSession(pending.mobile);
+          if (!setSession(pending.mobile)) {
+            setAlert(flow, "code", "ذخیره نشد. حافظه مرورگر در دسترس نیست.");
+            return;
+          }
           closeModal();
           render();
           flash("خوش آمدید، " + ((user && user.name) || "کاربر دون طلا"));
@@ -2212,9 +2298,10 @@
 
       authLogout.addEventListener("click", (event) => {
         event.preventDefault();
-        setSession(null);
+        const ok = setSession(null);
         render();
-        flash("از حساب خارج شدید");
+        if (ok) flash("از حساب خارج شدید");
+        else flash("خارج نشدید. حافظه مرورگر در دسترس نیست.");
       });
 
       document.getElementById("auth-close").addEventListener("click", closeModal);
@@ -2257,6 +2344,7 @@
           const flow = pending.flow;
           const view = viewFor(flow);
           pending.code = randomCode();
+          pending.tries = 0;
           const demo = view.querySelector("[data-demo-code]");
           if (demo) demo.textContent = pending.code;
           const input = view.querySelector(".auth-otp-input");
@@ -2502,9 +2590,7 @@
             cart = [];
           }
           cart.push({ items: [item], total: item.price, at: Date.now() });
-          try {
-            localStorage.setItem("duntala_cart", JSON.stringify(cart));
-          } catch (error) {}
+          if (typeof window.saveCart === "function" && !window.saveCart(cart)) return;
           addBtn.textContent = "به سبد خرید اضافه شد ✓";
           addBtn.classList.add("is-added");
           window.clearTimeout(resetTimer);
@@ -2530,10 +2616,45 @@
         renderRelated(product);
       }
 
-      function readCart() {
-        try { const c = JSON.parse(localStorage.getItem("duntala_cart") || "[]"); return Array.isArray(c) ? c : []; } catch (e) { return []; }
+      const BUCKET_NAME = "انتخاب شما (God Mode)";
+      const MAX_BUCKET_GRAMS = 5000;
+      const COFFEE_MIN_PER_KG = 3000000;
+      const COFFEE_MAX_PER_KG = 6000000;
+      function sanitizeItem(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        if (raw.slug != null && raw.slug !== "") {
+          const product = productBySlug(String(raw.slug).toLowerCase());
+          if (!product) return null;
+          const grams = WEIGHTS.some((w) => w.grams === Number(raw.grams)) ? Number(raw.grams) : 1000;
+          const grind = GRINDS.includes(raw.grind) ? raw.grind : GRINDS[0];
+          const qty = Math.max(1, Math.min(20, Math.floor(Number(raw.qty)) || 1));
+          return { slug: product.slug, name: `قهوه میکس ${product.name}`, grind: grind, grams: grams, qty: qty, price: priceFor(product, grams) * qty };
+        }
+        if (raw.name !== BUCKET_NAME) return null;
+        const grams = Math.floor(Number(raw.grams));
+        const price = Math.round(Number(raw.price));
+        if (!(grams >= 1 && grams <= MAX_BUCKET_GRAMS) || !Number.isFinite(price)) return null;
+        const min = Math.round((grams / 1000) * COFFEE_MIN_PER_KG);
+        const max = Math.round((grams / 1000) * COFFEE_MAX_PER_KG);
+        return { name: BUCKET_NAME, grams: grams, price: Math.max(min, Math.min(max, price)) };
       }
-      function writeCart(cart) { try { localStorage.setItem("duntala_cart", JSON.stringify(cart)); } catch (e) {} }
+      function sanitizeCart(cart) {
+        const out = [];
+        (Array.isArray(cart) ? cart : []).forEach((entry) => {
+          if (!entry || typeof entry !== "object" || !Array.isArray(entry.items)) return;
+          const items = entry.items.map(sanitizeItem).filter(Boolean);
+          if (!items.length) return;
+          out.push({ items: items, total: items.reduce((s, i) => s + i.price, 0), at: Number(entry.at) || Date.now() });
+        });
+        return out;
+      }
+      function readCart() {
+        try { return sanitizeCart(JSON.parse(localStorage.getItem("duntala_cart") || "[]")); } catch (e) { return []; }
+      }
+      function writeCart(cart) {
+        if (typeof window.saveCart === "function") return window.saveCart(cart);
+        try { localStorage.setItem("duntala_cart", JSON.stringify(cart)); return true; } catch (e) { return false; }
+      }
       function productBySlug(slug) { return products.find((item) => item.slug === slug) || null; }
       function cartLineCount(cart) { return cart.reduce((n, entry) => n + ((entry && entry.items) ? entry.items.length : 0), 0); }
       function updateCartCount() {
@@ -2570,10 +2691,10 @@
         updateCartCount();
       }
       function clearCart() {
-        writeCart([]);
+        const saved = writeCart([]);
         renderCart();
         updateCartCount();
-        if (typeof showToast === "function") showToast("سبد خرید خالی شد");
+        if (saved && typeof showToast === "function") showToast("سبد خرید خالی شد");
       }
       function renderCart() {
         if (!cartContent) return;
@@ -2591,10 +2712,10 @@
         const rows = lines.map(({ ei, ii, item }) => {
           const product = item.slug ? productBySlug(item.slug) : null;
           const thumb = product ? `<img src="${product.image}" alt="">` : `<span class="cp-thumb">☕</span>`;
-          const name = item.name || (product ? `قهوه میکس ${product.name}` : "قهوه");
-          const attr = item.slug
+          const name = escapeHtml(item.name || (product ? `قهوه میکس ${product.name}` : "قهوه"));
+          const attr = escapeHtml(item.slug
             ? `${item.grind || ""} · ${item.grams ? toFa(item.grams) + " گرم" : ""} · تعداد ${toFa(item.qty || 1)}`
-            : `${toFa(item.grams || 0)} گرم`;
+            : `${toFa(item.grams || 0)} گرم`);
           const qtyCell = item.slug
             ? `<div class="cart-qty"><button type="button" data-ei="${ei}" data-ii="${ii}" data-delta="-1" aria-label="کاهش">−</button><span>${toFa(item.qty || 1)}</span><button type="button" data-ei="${ei}" data-ii="${ii}" data-delta="1" aria-label="افزایش">+</button></div>`
             : `<span>${toFa(1)}</span>`;
@@ -2658,6 +2779,9 @@
       }
       function normalizeMobile(value) {
         return enDigits(value).replace(/[\s-]/g, "").replace(/^(\+98|0098|98)/, "0");
+      }
+      function cleanText(value, max) {
+        return String(value == null ? "" : value).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
       }
       function cartLines() {
         const cart = readCart();
@@ -2762,18 +2886,21 @@
         if (!form) return;
         form.addEventListener("submit", (event) => {
           event.preventDefault();
-          const name = document.getElementById("co-name").value.trim();
+          const name = cleanText(document.getElementById("co-name").value, 80);
           const mobile = normalizeMobile(document.getElementById("co-mobile").value);
-          const address = document.getElementById("co-address").value.trim();
-          const postal = enDigits(document.getElementById("co-postal").value).replace(/\D/g, "");
-          const note = document.getElementById("co-note").value.trim();
+          const address = cleanText(document.getElementById("co-address").value, 400);
+          const postal = enDigits(document.getElementById("co-postal").value).replace(/\D/g, "").slice(0, 10);
+          const note = cleanText(document.getElementById("co-note").value, 200);
           const currentLines = cartLines();
           if (currentLines.length === 0) { renderCheckout(); return; }
           let error = "";
           if (name.length < 2) error = "نام را وارد کنید.";
+          else if (name.length > 80) error = "نام حداکثر ۸۰ حرف باشد.";
           else if (!/^09\d{9}$/.test(mobile)) error = "شماره موبایل را درست وارد کنید. مثل ۰۹۱۲۳۴۵۶۷۸۹";
           else if (address.length < 10) error = "نشانی را کامل وارد کنید.";
+          else if (address.length > 400) error = "نشانی حداکثر ۴۰۰ حرف باشد.";
           else if (postal && postal.length !== 10) error = "کد پستی باید ۱۰ رقم باشد.";
+          else if (note.length > 200) error = "توضیح سفارش حداکثر ۲۰۰ حرف باشد.";
           if (error) { errorEl.textContent = error; errorEl.hidden = false; return; }
           const now = new Date();
           const sums = cartTotals(currentLines);
@@ -2795,12 +2922,18 @@
             shipping: sums.shipping,
             grand: sums.grand,
           };
+          let orderSaved = true;
           try {
             const saved = JSON.parse(localStorage.getItem("duntala_orders") || "[]");
             const list = Array.isArray(saved) ? saved.slice(-19) : [];
             list.push(order);
             localStorage.setItem("duntala_orders", JSON.stringify(list));
-          } catch (e) {}
+          } catch (e) { orderSaved = false; }
+          if (!orderSaved) {
+            errorEl.textContent = "سفارش ذخیره نشد. حافظه مرورگر در دسترس نیست.";
+            errorEl.hidden = false;
+            return;
+          }
           writeCart([]);
           updateCartCount();
           if (typeof showToast === "function") showToast("سفارش ثبت شد");
@@ -2843,6 +2976,11 @@
 
       function syncRoute() {
         const product = productFromHash();
+        if (!product && /^#product\//i.test(location.hash)) {
+          if (typeof window.showAppError === "function") window.showAppError("محصول مورد نظر پیدا نشد.");
+          location.hash = "#top";
+          return;
+        }
         const isCart = location.hash === "#cart";
         const isCheckout = location.hash === "#checkout";
         if (product) {
@@ -2931,7 +3069,7 @@
             if (!Array.isArray(cart)) cart = [];
           } catch (error) { cart = []; }
           cart.push({ items: [item], total: price, at: Date.now() });
-          try { localStorage.setItem("duntala_cart", JSON.stringify(cart)); } catch (error) {}
+          if (typeof window.saveCart === "function" && !window.saveCart(cart)) return;
           if (typeof window.updateDuntalaCartCount === "function") window.updateDuntalaCartCount();
           if (typeof showToast === "function") showToast("به سبد خرید اضافه شد");
           btn.textContent = "به سبد خرید اضافه شد ✓";
