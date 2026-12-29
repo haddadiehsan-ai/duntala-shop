@@ -15,11 +15,12 @@ jobs:
         run: |
           set -e
           B='https://duntala-shop-demo-tizw3a-preview.freebuff.site'
-          curl -fsSL "$B/duntala-shop?v=52" -o duntala-shop.html
+          G() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 --max-time 90 "$1" -o "$2"; }
+          G "$B/duntala-shop?v=52" duntala-shop.html
           cp duntala-shop.html index.html
-          curl -fsSL "$B/bean%20project.html" -o 'bean project.html'
+          G "$B/bean%20project.html" 'bean project.html'
           for f in duntala-timeline.jpg duntala-logo.png happiness.jpg harmony.jpg lover.jpg red-hulk.jpg batman.jpg god-mode.jpg silos.jpg silo-bg.jpg duntala-collection.jpg instant-gold-india.jpg instant-gold-colombia.jpg instant-classic-ethiopia.jpg instant-classic-india.jpg; do
-            curl -fsSL "$B/$f" -o "$f"
+            G "$B/$f" "$f"
           done
           P=wordpress-plugin/duntala-shop
           mkdir -p "$P/shop" "$P/assets"
@@ -27,8 +28,8 @@ jobs:
           for f in duntala-logo.png duntala-collection.jpg happiness.jpg harmony.jpg red-hulk.jpg lover.jpg batman.jpg silos.jpg silo-bg.jpg instant-gold-india.jpg instant-gold-colombia.jpg instant-classic-ethiopia.jpg instant-classic-india.jpg; do
             cp "$f" "$P/assets/$f"
           done
-          curl -fsSL "$B/wp-src/duntala-shop.php" -o "$P/duntala-shop.php"
-          curl -fsSL "$B/wp-src/readme.txt" -o "$P/readme.txt"
+          G "$B/wp-src/duntala-shop.php" "$P/duntala-shop.php"
+          G "$B/wp-src/readme.txt" "$P/readme.txt"
           rm -f .github/workflows/import-project.yml
       - name: Commit files
         run: |
