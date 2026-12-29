@@ -69,7 +69,7 @@
 
     /* Hero */
     .hero { position: relative; margin: 24px auto 0; width: min(1240px, calc(100% - 32px)); border-radius: 24px; overflow: hidden; background: #1b1a22; }
-    .hero-slider { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #1b1a22; }
+    .hero-slider { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #1b1a22; touch-action: pan-y; }
     .hero-track { display: flex; width: 100%; height: 100%; transition: transform .9s cubic-bezier(.65,.05,.36,1); will-change: transform; }
     .hero-slide { position: relative; flex: 0 0 100%; display: block; width: 100%; height: 100%; }
     .hero-slide-link { display: block; width: 100%; height: 100%; }
@@ -86,8 +86,15 @@
     .hero-add.is-added { background: var(--green); color: #fff; }
     @media (prefers-reduced-motion: reduce) { .hero-slide-link img { transition: none; } }
     .hero-dots { position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 10px; border-radius: 20px; background: rgba(18,18,26,.45); }
-    .hero-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); transition: width .25s ease, background .25s ease, border-radius .25s ease; }
-    .hero-dots span.is-active { width: 20px; border-radius: 4px; background: #fff; }
+    .hero-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; transition: width .25s ease, background .25s ease, border-radius .25s ease; }
+    .hero-dots button.is-active { width: 20px; border-radius: 4px; background: #fff; }
+    .hero-dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .hero-nav { position: absolute; top: 50%; z-index: 3; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: rgba(18,18,26,.45); color: #fff; cursor: pointer; transform: translateY(-50%); transition: background .15s ease; }
+    .hero-nav:hover { background: rgba(18,18,26,.75); }
+    .hero-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .hero-nav svg { display: block; width: 20px; height: 20px; }
+    .hero-nav-prev { right: 14px; }
+    .hero-nav-next { left: 14px; }
     .hero-slide-collection { background: #06190d; }
     .hero-slide-collection .hero-slide-link img { object-position: center; }
     .hero-collection-title { position: absolute; top: 14%; left: 24px; right: 24px; z-index: 2; text-align: center; color: #fff; font-size: clamp(24px, 3.2vw, 42px); font-weight: 800; line-height: 1.35; text-shadow: 0 2px 14px rgba(0,0,0,.5); pointer-events: none; }
@@ -334,6 +341,9 @@
       .search { order: 3; max-width: none; flex-basis: 100%; }
       .header-actions { margin-right: auto; }
       .hero-slider { aspect-ratio: 1 / 1; }
+      .hero-nav { width: 36px; height: 36px; }
+      .hero-nav-prev { right: 8px; }
+      .hero-nav-next { left: 8px; }
       .hero-slide-collection .hero-slide-link img { object-fit: contain; }
       .hero-collection-title { top: 29%; }
       .hero-info { left: 12px; right: 12px; bottom: 38px; gap: 8px; }
@@ -567,6 +577,65 @@
       .admin-form-row { flex-direction: column; }
       .admin-actions { flex-direction: column; align-items: stretch; }
     }
+    /* Mobile-friendly refinements */
+    html { -webkit-text-size-adjust: 100%; }
+    a, button, input, select, textarea { touch-action: manipulation; }
+    .silo-swipe-note { display: none; }
+    @media (max-width: 900px) {
+      .search { min-width: 0; }
+      .silo-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+      .silo-scroll::-webkit-scrollbar { display: none; }
+      .silo-swipe-note { display: block; margin-top: 3px; color: var(--walnut); font-weight: 700; }
+    }
+    @media (max-width: 700px) {
+      .site-header { position: static; }
+      .topbar { font-size: 10.5px; line-height: 1.6; }
+      .topbar-inner { padding: 6px 0; gap: 2px 8px; }
+      .header-inner { padding: 10px 0; gap: 8px 12px; }
+      .brand { gap: 9px; }
+      .brand strong { font-size: 16px; }
+      .brand small { display: none; }
+      .logo { width: 40px; height: 40px; }
+      .header-actions { gap: 0 16px; font-size: 12.5px; }
+      .header-actions a { display: inline-flex; align-items: center; min-height: 40px; }
+      .search input { font-size: 16px; }
+      .search button { padding: 0 18px; }
+      .main-nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 0 18px; padding: 0; font-size: 13px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .main-nav ul::-webkit-scrollbar { display: none; }
+      .main-nav li { flex: 0 0 auto; }
+      .main-nav a { display: block; padding: 11px 0; white-space: nowrap; }
+      .hero-dots { bottom: 2px; padding: 5px 6px; gap: 0; }
+      .hero-dots button { position: relative; width: 28px; height: 28px; background: transparent; border-radius: 0; transition: none; }
+      .hero-dots button::before { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.45); transform: translate(-50%, -50%); transition: width .25s ease, background .25s ease, border-radius .25s ease; }
+      .hero-dots button.is-active { width: 28px; border-radius: 0; background: transparent; }
+      .hero-dots button.is-active::before { width: 20px; border-radius: 4px; background: #fff; }
+      .hero-nav { width: 44px; height: 44px; }
+      .hero-price { font-size: 18px; }
+      .hero-old { font-size: 12px; }
+      .hero-off { padding: 3px 8px; font-size: 11px; }
+      .hero-add { min-height: 44px; padding: 10px 18px; font-size: 13px; }
+      .blend-link { min-height: 44px; align-items: center; }
+      .pv-choice { min-height: 40px; padding: 9px 16px; }
+      .cart-qty button { width: 40px; height: 40px; }
+      .cart-qty span { min-width: 36px; }
+      .cart-remove { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; }
+      .auth-close { width: 40px; height: 40px; }
+      .search input, .cart-coupon input, .checkout-field input, .checkout-field textarea, .admin-form-row input, .admin-field input, .admin-table input[type="text"], .admin-table input[type="number"] { font-size: 16px; }
+      .cart-coupon input, .cart-coupon button { height: 44px; }
+      .checkout-field input { height: 46px; }
+      .weight { min-height: 44px; padding: 6px 2px 2px; font-size: 28px; }
+      .coffee-weight { min-height: 40px; padding: 6px 2px 2px; font-size: 18px; }
+      .site-footer li { margin-bottom: 0; }
+      .site-footer a { display: inline-block; padding: 8px 0; }
+    }
+    @media (max-width: 560px) {
+      .instant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; }
+      .instant-grid .blend-body { padding: 12px 10px 14px; }
+      .instant-grid .blend-body h3 { font-size: 16px; }
+      .instant-grid .blend-ratio { margin: 4px 0 10px; font-size: 11px; }
+      .instant-grid .blend-specs { gap: 4px; margin-bottom: 0; }
+      .instant-grid .blend-specs span { padding: 3px 8px; font-size: 10.5px; }
+    }
   </style>
 </head>
 <body>
@@ -654,8 +723,10 @@
           </div>
         </div>
             </div>
+      <button class="hero-nav hero-nav-prev" id="hero-prev" type="button" aria-label="تصویر قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="hero-nav hero-nav-next" id="hero-next" type="button" aria-label="تصویر بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     </div>
-    <div class="hero-dots" id="hero-dots" aria-hidden="true"></div>
+    <div class="hero-dots" id="hero-dots" role="group" aria-label="انتخاب تصویر"></div>
   </section>
 
   <section class="silo-section" id="silo" aria-labelledby="silo-heading">
@@ -714,7 +785,7 @@
             <ul class="breakdown-list" id="breakdown-list"><li class="breakdown-empty">مقدار قهوه‌های شما اینجا نمایش داده می‌شود.</li></ul>
           </section>
         </div>
-        <p class="wall-hint"><strong>بزنید</strong> روی هر سیلو برای ۱ گرم <span aria-hidden="true">·</span> <strong>نگه دارید</strong> تا ۵ گرم در ثانیه بریزد <span aria-hidden="true">·</span> <strong>تایپ کنید</strong> عدد هر قهوه یا عدد بالای سطل را تا گرم دلخواه دستی وارد شود</p>
+        <p class="wall-hint"><strong>بزنید</strong> روی هر سیلو برای ۱ گرم <span aria-hidden="true">·</span> <strong>نگه دارید</strong> تا ۵ گرم در ثانیه بریزد <span aria-hidden="true">·</span> <strong>تایپ کنید</strong> عدد هر قهوه یا عدد بالای سطل را تا گرم دلخواه دستی وارد شود<span class="silo-swipe-note">برای دیدن همه سیلوها، دیوار را به طرفین بکشید.</span></p>
       </div>
 
       <section class="result-row" aria-label="انتخاب و کنترل سطل">
@@ -3657,23 +3728,88 @@
     })();
   </script>
 
-  <!-- Hero blend slider: moves to the right in RTL and shows each blend -->
+  <!-- Hero blend slider: changes photos automatically and with the arrow, dot, key and swipe controls -->
   <script>
     (function () {
       const slider = document.getElementById("hero-slider");
       const track = document.getElementById("hero-track");
       const dotsEl = document.getElementById("hero-dots");
+      const prevBtn = document.getElementById("hero-prev");
+      const nextBtn = document.getElementById("hero-next");
       if (!slider || !track || !dotsEl) return;
       const slides = Array.from(track.children);
       if (!slides.length) return;
-      const dots = slides.map(() => dotsEl.appendChild(document.createElement("span")));
       let index = 0;
       let timer = null;
+      let hovering = false;
+      const DELAY = 3500;
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const dots = slides.map((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `تصویر ${i + 1} از ${slides.length}`);
+        dot.addEventListener("click", () => { show(i); restart(); });
+        dotsEl.appendChild(dot);
+        return dot;
+      });
       function show(next) {
         index = (next + slides.length) % slides.length;
         track.style.transform = `translateX(${index * 100}%)`;
-        dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === index);
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
       }
+      function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+      function start() {
+        stop();
+        if (reduce || hovering) return;
+        timer = window.setInterval(() => show(index + 1), DELAY);
+      }
+      function restart() { start(); }
+      function step(delta) { show(index + delta); restart(); }
+      if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+      slider.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); step(1); }
+        else if (event.key === "ArrowRight") { event.preventDefault(); step(-1); }
+      });
+      // Swipe or drag left and right.
+      slider.addEventListener("dragstart", (event) => event.preventDefault());
+      let startX = null;
+      let startY = null;
+      let moved = false;
+      slider.addEventListener("pointerdown", (event) => {
+        if (event.target.closest && event.target.closest("button")) return;
+        startX = event.clientX;
+        startY = event.clientY;
+        moved = false;
+      });
+      window.addEventListener("pointerup", (event) => {
+        if (startX === null) return;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+        moved = true;
+        step(dx < 0 ? 1 : -1);
+      });
+      window.addEventListener("pointercancel", () => { startX = null; startY = null; });
+      slider.addEventListener("click", (event) => {
+        if (!moved) return;
+        moved = false;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+      // Pause on mouse hover; touch does not stop the automatic change.
+      slider.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") { hovering = true; stop(); }
+      });
+      slider.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") { hovering = false; start(); }
+      });
       Array.from(slider.querySelectorAll(".hero-add")).forEach((btn) => {
         let resetTimer = null;
         btn.addEventListener("click", (event) => {
@@ -3699,16 +3835,8 @@
           }, 1600);
         });
       });
-      function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
-      function start() { stop(); timer = window.setInterval(() => show(index + 1), 3500); }
-      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       show(0);
-      if (reduce) return;
       start();
-      slider.addEventListener("pointerenter", stop);
-      slider.addEventListener("pointerleave", start);
-      slider.addEventListener("focusin", stop);
-      slider.addEventListener("focusout", start);
     })();
   </script>
 
