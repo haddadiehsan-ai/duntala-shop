@@ -513,6 +513,60 @@
       .cart-table td { border: 0; padding: 6px 12px; }
       .cart-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
     }
+    /* Admin panel */
+    .hero-old[hidden], .hero-off[hidden], .blend-old[hidden], .pv-price del[hidden] { display: none; }
+    .admin-view { background: var(--light); padding: 22px 0 48px; min-height: 62vh; }
+    .admin-view[hidden], .admin-panel[hidden], .admin-error[hidden], .admin-actions[hidden] { display: none; }
+    .admin-title { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
+    .admin-lead { color: var(--muted); font-size: 13px; margin: 0 0 18px; line-height: 1.9; }
+    .admin-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(44,42,56,.05); }
+    .admin-login { max-width: 460px; margin: 0 auto; }
+    .admin-login h2 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+    .admin-login p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .admin-form-row { display: flex; gap: 10px; }
+    .admin-form-row input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; background: var(--light); outline: none; }
+    .admin-form-row input:focus { border-color: var(--green); background: #fff; }
+    .admin-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; }
+    .admin-btn:hover { background: var(--green-dark); }
+    .admin-btn-secondary { background: var(--light); color: var(--dark); border: 1.5px solid var(--line); }
+    .admin-btn-secondary:hover { background: #fff; border-color: var(--green); color: var(--green-dark); }
+    .admin-btn-danger { background: #fff; color: #b3261e; border: 1.5px solid #f0c6c2; }
+    .admin-btn-danger:hover { background: #fdf1ef; color: #b3261e; }
+    .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+    .admin-error { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #fdf1ef; border: 1px solid #f0c6c2; color: #b3261e; font-size: 12.5px; font-weight: 700; line-height: 1.8; }
+    .admin-topbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .admin-tab { min-height: 40px; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 30px; background: #fff; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .admin-tab[aria-selected="true"] { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .admin-table th { padding: 10px 8px; text-align: right; color: var(--muted); font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .admin-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+    .admin-table tr:last-child td { border-bottom: 0; }
+    .admin-name { font-weight: 800; }
+    .admin-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
+    .admin-table input[type="text"], .admin-table input[type="number"] { width: 100%; min-width: 130px; height: 42px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; background: var(--light); outline: none; direction: ltr; text-align: right; }
+    .admin-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; max-width: 380px; }
+    .admin-field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .admin-field input { height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: 13px; background: var(--light); outline: none; }
+    .admin-field small { color: var(--muted); font-size: 11.5px; line-height: 1.8; }
+    .admin-table input:focus, .admin-field input:focus { border-color: var(--green); background: #fff; }
+    .admin-table input.is-invalid, .admin-field input.is-invalid { border-color: #b3261e; background: #fdf1ef; }
+    .admin-note { margin: 14px 0 0; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: var(--light); color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .admin-subhead { margin: 22px 0 12px; font-size: 15px; font-weight: 800; }
+    .admin-order { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: var(--light); }
+    .admin-order:last-child { margin-bottom: 0; }
+    .admin-order-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .admin-order-num { font-weight: 800; color: var(--green-dark); direction: ltr; }
+    .admin-order-meta { color: var(--muted); font-size: 12px; }
+    .admin-order-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .admin-order-line:last-child { border-bottom: 0; }
+    .admin-order-line strong { white-space: nowrap; }
+    .admin-empty { padding: 26px 10px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    @media (max-width: 560px) {
+      .admin-form-row { flex-direction: column; }
+      .admin-actions { flex-direction: column; align-items: stretch; }
+    }
   </style>
 </head>
 <body>
@@ -813,6 +867,16 @@
     </div>
   </section>
 
+  <section class="admin-view" id="admin-view" aria-label="پنل مدیریت" hidden>
+    <div class="container">
+      <nav class="pv-crumbs" aria-label="مسیر صفحه">
+        <a href="#top">خانه</a><span aria-hidden="true">/</span>
+        <span aria-current="page">مدیریت فروشگاه</span>
+      </nav>
+      <div id="admin-content"></div>
+    </div>
+  </section>
+
   <section class="product-view" id="product-view" aria-label="صفحه محصول" hidden>
     <div class="container">
       <nav class="pv-crumbs" aria-label="مسیر صفحه">
@@ -887,7 +951,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">تمام حقوق متعلق به قهوه دون طلا است. © ۱۴۰۵</div>
+      <div class="footer-bottom">تمام حقوق متعلق به قهوه دون طلا است. © ۱۴۰۵ · <a href="#admin">مدیریت فروشگاه</a></div>
     </div>
   </footer>
 
@@ -1048,6 +1112,107 @@
       }
     })();
   </script>
+  <!-- Settings store: prices and options saved in this browser -->
+  <script>
+    (function () {
+      const KEY = "duntala_settings_v1";
+      const WP = window.DUNTALA_WP && typeof window.DUNTALA_WP === "object" ? window.DUNTALA_WP : null;
+      const LIMITS = {
+        blendPrice: [500000, 50000000],
+        blendOld: [0, 100000000],
+        beanPrice: [500000, 50000000],
+        shipping: [0, 5000000],
+        freeFrom: [0, 200000000],
+      };
+      const DEFAULT_SETTINGS = {
+        blends: {
+          "arabica-70-robusta-30": { pricePerKg: 3500000, oldPricePerKg: 4550000 },
+          "arabica-50-robusta-50": { pricePerKg: 3220000, oldPricePerKg: 4180000 },
+          "arabica-30-robusta-70": { pricePerKg: 2940000, oldPricePerKg: 3820000 },
+          "lover-100-arabica": { pricePerKg: 4200000, oldPricePerKg: 5460000 },
+          "batman-100-robusta": { pricePerKg: 2800000, oldPricePerKg: 3640000 },
+        },
+        beans: {
+          "Ethiopia": 6000000,
+          "Colombia": 5600000,
+          "Brazil": 5300000,
+          "Guatemala": 4200000,
+          "Kenya": 4200000,
+          "Vietnam": 3600000,
+          "India": 3200000,
+          "Uganda": 3000000,
+          "Indonesia": 5000000,
+          "Costa Rica": 5400000,
+        },
+        shipping: 150000,
+        freeShippingFrom: 10000000,
+        adminPass: "duntala",
+      };
+      const clone = (value) => JSON.parse(JSON.stringify(value));
+      const clampInt = (value, min, max, fallback) => {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, Math.round(n)));
+      };
+      function normalize(raw) {
+        const src = raw && typeof raw === "object" ? raw : {};
+        const out = clone(DEFAULT_SETTINGS);
+        if (src.blends && typeof src.blends === "object") {
+          Object.keys(out.blends).forEach((slug) => {
+            const item = src.blends[slug];
+            if (!item || typeof item !== "object") return;
+            const price = clampInt(item.pricePerKg, LIMITS.blendPrice[0], LIMITS.blendPrice[1], out.blends[slug].pricePerKg);
+            let old = clampInt(item.oldPricePerKg, LIMITS.blendOld[0], LIMITS.blendOld[1], out.blends[slug].oldPricePerKg);
+            if (old > 0 && old < price) old = price;
+            out.blends[slug] = { pricePerKg: price, oldPricePerKg: old };
+          });
+        }
+        if (src.beans && typeof src.beans === "object") {
+          Object.keys(out.beans).forEach((origin) => {
+            if (src.beans[origin] == null) return;
+            out.beans[origin] = clampInt(src.beans[origin], LIMITS.beanPrice[0], LIMITS.beanPrice[1], out.beans[origin]);
+          });
+        }
+        out.shipping = clampInt(src.shipping, LIMITS.shipping[0], LIMITS.shipping[1], out.shipping);
+        out.freeShippingFrom = clampInt(src.freeShippingFrom, LIMITS.freeFrom[0], LIMITS.freeFrom[1], out.freeShippingFrom);
+        if (typeof src.adminPass === "string" && src.adminPass.trim().length >= 4 && src.adminPass.trim().length <= 30) out.adminPass = src.adminPass.trim();
+        return out;
+      }
+      let current = null;
+      function load() {
+        if (WP && WP.settings && typeof WP.settings === "object") {
+          current = normalize(WP.settings);
+          return current;
+        }
+        let raw = null;
+        try { raw = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { raw = null; }
+        current = normalize(raw);
+        return current;
+      }
+      function get() {
+        if (!current) load();
+        return current;
+      }
+      function save(next) {
+        if (WP) return false;
+        const normalized = normalize(next);
+        try {
+          localStorage.setItem(KEY, JSON.stringify(normalized));
+        } catch (e) {
+          return false;
+        }
+        current = normalized;
+        return true;
+      }
+      function reset() {
+        if (WP) return false;
+        try { localStorage.removeItem(KEY); } catch (e) { return false; }
+        current = clone(DEFAULT_SETTINGS);
+        return true;
+      }
+      window.DuntalaSettings = { DEFAULT_SETTINGS: clone(DEFAULT_SETTINGS), LIMITS: LIMITS, get: get, save: save, reset: reset, server: !!WP };
+    })();
+  </script>
   <script>
     const svgNS = "http://www.w3.org/2000/svg";
     const coffees = [
@@ -1062,6 +1227,14 @@
       { type: "Arabica", origin: "Indonesia", originFa: "اندونزی", typeFa: "عربیکا", roast: "Dark roast", roastFa: "رست تیره", pricePerKg: 5000000 },
       { type: "Arabica", origin: "Costa Rica", originFa: "کاستاریکا", typeFa: "عربیکا", roast: "Light roast", roastFa: "رست روشن", pricePerKg: 5400000 },
     ];
+    function applySiloSettings() {
+      const settings = window.DuntalaSettings ? window.DuntalaSettings.get() : null;
+      if (!settings || !settings.beans) return;
+      coffees.forEach((coffee) => {
+        if (settings.beans[coffee.origin] != null) coffee.pricePerKg = settings.beans[coffee.origin];
+      });
+    }
+    applySiloSettings();
     const formatToman = (amount) => `${new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(amount)} تومان`;
     const fmt = (value) => Math.round(value).toLocaleString("fa-IR", { maximumFractionDigits: 0 });
 
@@ -1582,6 +1755,11 @@
         if (percent) percent.textContent = grams > 0 ? `${fmt((amount / grams) * 100)}٪` : "۰٪";
       });
     }
+
+    window.refreshDuntalaSilo = function () {
+      applySiloSettings();
+      renderBreakdown();
+    };
 
     addToCartBtn.addEventListener("click", () => {
       const rows = poured.map((amount, index) => ({ amount, coffee: coffees[index] })).filter((row) => row.amount > 0);
@@ -2369,7 +2547,9 @@
       const cartContent = document.getElementById("cart-content");
       const checkoutView = document.getElementById("checkout-view");
       const checkoutContent = document.getElementById("checkout-content");
+      const adminView = document.getElementById("admin-view");
       const homeSections = document.querySelectorAll(".hero, .silo-section, .blends, .instant, .features");
+      const WP_BACKEND = !!(window.DUNTALA_WP && window.DuntalaSettings && window.DuntalaSettings.server);
       const toman = (amount) => `${new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(amount)} تومان`;
       const toFa = (value) => value.toLocaleString("fa-IR", { useGrouping: false });
       const WEIGHTS = [
@@ -2456,6 +2636,24 @@
         },
       ];
 
+      function applySettingsToProducts() {
+        const settings = window.DuntalaSettings ? window.DuntalaSettings.get() : null;
+        if (!settings || !settings.blends) return;
+        products.forEach((product) => {
+          const item = settings.blends[product.slug];
+          if (!item) return;
+          product.pricePerKg = item.pricePerKg;
+          product.oldPricePerKg = item.oldPricePerKg;
+        });
+      }
+      applySettingsToProducts();
+      function shippingFor(total) {
+        const settings = window.DuntalaSettings ? window.DuntalaSettings.get() : null;
+        const cost = settings ? settings.shipping : 150000;
+        const freeFrom = settings ? settings.freeShippingFrom : 10000000;
+        return total >= freeFrom ? 0 : cost;
+      }
+
       function priceFor(product, grams) {
         return Math.round((product.pricePerKg * grams) / 1000);
       }
@@ -2488,7 +2686,7 @@
             </div>
             <div class="pv-info">
               <h1 id="product-title" tabindex="-1">قهوه میکس ${product.name}</h1>
-              <div class="pv-price"><strong id="pv-price">${toman(priceFor(product, state.weight))}</strong><del id="pv-old-price">${toman(oldPriceFor(product, state.weight))}</del></div>
+              <div class="pv-price"><strong id="pv-price">${toman(priceFor(product, state.weight))}</strong><del id="pv-old-price"${oldPriceFor(product, state.weight) > priceFor(product, state.weight) ? "" : " hidden"}>${toman(oldPriceFor(product, state.weight))}</del></div>
               <p class="pv-lead">${product.ratioFa} · ${product.roastFa}</p>
               <div class="pv-options">
                 <div>
@@ -2549,6 +2747,7 @@
         function refreshPrice() {
           priceEl.textContent = toman(priceFor(product, state.weight));
           oldPriceEl.textContent = toman(oldPriceFor(product, state.weight));
+          oldPriceEl.hidden = oldPriceFor(product, state.weight) <= priceFor(product, state.weight);
           qtyEl.textContent = toFa(state.qty);
         }
         productContent.querySelectorAll("#pv-grind .pv-choice").forEach((button) => {
@@ -2634,8 +2833,18 @@
         const grams = Math.floor(Number(raw.grams));
         const price = Math.round(Number(raw.price));
         if (!(grams >= 1 && grams <= MAX_BUCKET_GRAMS) || !Number.isFinite(price)) return null;
-        const min = Math.round((grams / 1000) * COFFEE_MIN_PER_KG);
-        const max = Math.round((grams / 1000) * COFFEE_MAX_PER_KG);
+        const minPerKg = (() => {
+          const settings = window.DuntalaSettings ? window.DuntalaSettings.get() : null;
+          const prices = settings ? Object.values(settings.beans) : [];
+          return prices.length ? Math.min.apply(null, prices) : COFFEE_MIN_PER_KG;
+        })();
+        const maxPerKg = (() => {
+          const settings = window.DuntalaSettings ? window.DuntalaSettings.get() : null;
+          const prices = settings ? Object.values(settings.beans) : [];
+          return prices.length ? Math.max.apply(null, prices) : COFFEE_MAX_PER_KG;
+        })();
+        const min = Math.round((grams / 1000) * minPerKg);
+        const max = Math.round((grams / 1000) * maxPerKg);
         return { name: BUCKET_NAME, grams: grams, price: Math.max(min, Math.min(max, price)) };
       }
       function sanitizeCart(cart) {
@@ -2665,6 +2874,11 @@
         else { countEl.textContent = ""; countEl.hidden = true; }
       }
       window.updateDuntalaCartCount = updateCartCount;
+      window.refreshDuntalaShop = function () {
+        applySettingsToProducts();
+        productView.dataset.slug = "";
+        updateCartCount();
+      };
 
       function removeLine(entryIndex, itemIndex) {
         const cart = readCart();
@@ -2707,7 +2921,7 @@
           return;
         }
         const total = lines.reduce((s, l) => s + (l.item.price || 0), 0);
-        const shipping = total >= 10000000 ? 0 : 150000;
+        const shipping = shippingFor(total);
         const grand = total + shipping;
         const rows = lines.map(({ ei, ii, item }) => {
           const product = item.slug ? productBySlug(item.slug) : null;
@@ -2791,7 +3005,7 @@
       }
       function cartTotals(lines) {
         const total = lines.reduce((s, l) => s + (l.item.price || 0), 0);
-        const shipping = total >= 10000000 ? 0 : 150000;
+        const shipping = shippingFor(total);
         return { total, shipping, grand: total + shipping };
       }
       function faDate(now) {
@@ -2870,7 +3084,7 @@
               </div>
               <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
               <button class="cart-checkout" type="submit">ثبت سفارش</button>
-              <p class="checkout-note">این یک نسخه نمایشی است. پرداخت واقعی انجام نمی‌شود و سفارش فقط در همین مرورگر ذخیره می‌شود.</p>
+              <p class="checkout-note">${WP_BACKEND ? "پرداخت آنلاین در این نسخه فعال نیست. سفارش شما در سایت ثبت می‌شود و برای هماهنگی با شما تماس می‌گیریم." : "این یک نسخه نمایشی است. پرداخت واقعی انجام نمی‌شود و سفارش فقط در همین مرورگر ذخیره می‌شود."}</p>
             </form>
             <aside class="checkout-card">
               <h2>خلاصه سفارش</h2>
@@ -2902,6 +3116,38 @@
           else if (postal && postal.length !== 10) error = "کد پستی باید ۱۰ رقم باشد.";
           else if (note.length > 200) error = "توضیح سفارش حداکثر ۲۰۰ حرف باشد.";
           if (error) { errorEl.textContent = error; errorEl.hidden = false; return; }
+          if (WP_BACKEND) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "در حال ثبت سفارش…"; }
+            const payload = {
+              customer: { name: name, mobile: mobile, address: address, postal: postal, note: note },
+              items: currentLines.map(({ item }) => (item.slug
+                ? { slug: item.slug, grind: item.grind || "", grams: item.grams || 0, qty: item.qty || 1 }
+                : { bucket: true, grams: item.grams || 0, price: item.price || 0 })),
+            };
+            fetch(window.DUNTALA_WP.restUrl + "orders", {
+              method: "POST",
+              credentials: "same-origin",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            }).then((response) => response.json().then((data) => ({ ok: response.ok, data: data }))).then((result) => {
+              if (!result.ok || !result.data || !result.data.ok || !result.data.order) {
+                errorEl.textContent = (result.data && result.data.message) ? result.data.message : "سفارش ثبت نشد. دوباره تلاش کنید.";
+                errorEl.hidden = false;
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "ثبت سفارش"; }
+                return;
+              }
+              writeCart([]);
+              updateCartCount();
+              if (typeof showToast === "function") showToast("سفارش ثبت شد");
+              renderOrderDone(result.data.order);
+            }).catch(() => {
+              errorEl.textContent = "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.";
+              errorEl.hidden = false;
+              if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "ثبت سفارش"; }
+            });
+            return;
+          }
           const now = new Date();
           const sums = cartTotals(currentLines);
           const order = {
@@ -2983,12 +3229,14 @@
         }
         const isCart = location.hash === "#cart";
         const isCheckout = location.hash === "#checkout";
+        const isAdmin = location.hash === "#admin";
         if (product) {
           if (productView.dataset.slug !== product.slug) renderProduct(product);
           homeSections.forEach((section) => { section.hidden = true; });
           productView.hidden = false;
           if (cartView) cartView.hidden = true;
           if (checkoutView) checkoutView.hidden = true;
+          if (adminView) adminView.hidden = true;
           window.scrollTo(0, 0);
           window.requestAnimationFrame(() => document.getElementById("product-title")?.focus({ preventScroll: true }));
           return;
@@ -2997,6 +3245,7 @@
           productView.hidden = true;
           homeSections.forEach((section) => { section.hidden = true; });
           if (checkoutView) checkoutView.hidden = true;
+          if (adminView) adminView.hidden = true;
           if (cartView) cartView.hidden = false;
           renderCart();
           window.scrollTo(0, 0);
@@ -3005,17 +3254,30 @@
         if (isCheckout) {
           productView.hidden = true;
           if (cartView) cartView.hidden = true;
+          if (adminView) adminView.hidden = true;
           homeSections.forEach((section) => { section.hidden = true; });
           if (checkoutView) { checkoutView.hidden = false; renderCheckout(); }
           window.scrollTo(0, 0);
           return;
         }
-        const wasOnProduct = !productView.hidden;
-        const wasOnCart = cartView ? !cartView.hidden : false;
-        const wasOnCheckout = checkoutView ? !checkoutView.hidden : false;
+        if (isAdmin) {
+          if (window.DuntalaSettings && window.DuntalaSettings.server && window.DUNTALA_WP && window.DUNTALA_WP.adminUrl) {
+            window.location.href = window.DUNTALA_WP.adminUrl;
+            return;
+          }
+          productView.hidden = true;
+          if (cartView) cartView.hidden = true;
+          if (checkoutView) checkoutView.hidden = true;
+          homeSections.forEach((section) => { section.hidden = true; });
+          if (adminView) adminView.hidden = false;
+          if (typeof window.renderDuntalaAdmin === "function") window.renderDuntalaAdmin();
+          window.scrollTo(0, 0);
+          return;
+        }
         productView.hidden = true;
         if (cartView) cartView.hidden = true;
         if (checkoutView) checkoutView.hidden = true;
+        if (adminView) adminView.hidden = true;
         homeSections.forEach((section) => { section.hidden = false; });
         const hash = location.hash;
         const target = hash && hash !== "#top" ? document.getElementById(hash.slice(1)) : null;
@@ -3027,7 +3289,7 @@
       document.addEventListener("click", (event) => {
         const link = event.target.closest ? event.target.closest('a[href="#top"]') : null;
         if (!link) return;
-        const onHome = productView.hidden && (!cartView || cartView.hidden) && (!checkoutView || checkoutView.hidden);
+        const onHome = productView.hidden && (!cartView || cartView.hidden) && (!checkoutView || checkoutView.hidden) && (!adminView || adminView.hidden);
         if (onHome && (location.hash === "#top" || location.hash === "")) {
           event.preventDefault();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3036,6 +3298,362 @@
       window.syncDuntalaRoute = syncRoute;
       updateCartCount();
       syncRoute();
+    })();
+  </script>
+
+  <!-- Management panel: demo admin at #admin, saved in this browser only -->
+  <script>
+    (function () {
+      const adminView = document.getElementById("admin-view");
+      const adminContent = document.getElementById("admin-content");
+      if (!adminView || !adminContent || !window.DuntalaSettings) return;
+      const BLENDS = [
+        { slug: "arabica-70-robusta-30", name: "Happiness" },
+        { slug: "arabica-50-robusta-50", name: "Harmony" },
+        { slug: "arabica-30-robusta-70", name: "Red Hulk" },
+        { slug: "lover-100-arabica", name: "Lover" },
+        { slug: "batman-100-robusta", name: "Batman" },
+      ];
+      const BEANS = [
+        { key: "Ethiopia", name: "اتیوپی", sub: "عربیکا · رست روشن" },
+        { key: "Colombia", name: "کلمبیا", sub: "عربیکا · رست متوسط" },
+        { key: "Brazil", name: "برزیل", sub: "عربیکا · رست متوسط" },
+        { key: "Guatemala", name: "گواتمالا", sub: "عربیکا · رست تیره" },
+        { key: "Kenya", name: "کنیا", sub: "عربیکا · رست روشن" },
+        { key: "Vietnam", name: "ویتنام", sub: "روبوستا · رست متوسط" },
+        { key: "India", name: "هند", sub: "روبوستا · رست تیره" },
+        { key: "Uganda", name: "اوگاندا", sub: "روبوستا · رست متوسط" },
+        { key: "Indonesia", name: "اندونزی", sub: "عربیکا · رست تیره" },
+        { key: "Costa Rica", name: "کاستاریکا", sub: "عربیکا · رست روشن" },
+      ];
+      let activeTab = "products";
+      const faNum = (value) => Number(value).toLocaleString("fa-IR", { maximumFractionDigits: 0 });
+      const toman = (amount) => `${faNum(amount)} تومان`;
+      const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      const enDigits = (value) => String(value == null ? "" : value)
+        .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+        .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+      function readNumber(value) {
+        const text = enDigits(value).replace(/[٬،,\s]/g, "");
+        if (!/^\d+$/.test(text)) return NaN;
+        const n = Number(text);
+        return Number.isSafeInteger(n) ? n : NaN;
+      }
+      const LOGIN_KEY = "duntala_admin_ok";
+      function isLoggedIn() {
+        try { return sessionStorage.getItem(LOGIN_KEY) === "1"; } catch (e) { return false; }
+      }
+      function setLoggedIn(on) {
+        try { if (on) sessionStorage.setItem(LOGIN_KEY, "1"); else sessionStorage.removeItem(LOGIN_KEY); } catch (e) {}
+      }
+
+      function applyToPage() {
+        const settings = window.DuntalaSettings.get();
+        const topbar = document.querySelector(".topbar-inner");
+        const discountText = topbar ? topbar.querySelector("span:nth-of-type(3)") : null;
+        const shipText = topbar ? topbar.querySelector("span:nth-of-type(5)") : null;
+        const discounts = BLENDS.map((blend) => {
+          const item = settings.blends[blend.slug];
+          return item.oldPricePerKg > item.pricePerKg ? Math.round((1 - item.pricePerKg / item.oldPricePerKg) * 100) : 0;
+        });
+        if (discountText) {
+          const allSame = discounts.every((value) => value === discounts[0]);
+          if (discounts[0] > 0 && allSame) discountText.textContent = `${faNum(discounts[0])}٪ تخفیف روی میکس‌های دون طلا`;
+          else if (discounts.some((value) => value > 0)) discountText.textContent = "تخفیف ویژه روی میکس‌های دون طلا";
+          else discountText.textContent = "میکس‌های اختصاصی دون طلا";
+        }
+        if (shipText) {
+          if (settings.shipping === 0 || settings.freeShippingFrom === 0) shipText.textContent = "🚚 ارسال رایگان برای همه سفارش‌ها";
+          else shipText.textContent = `🚚 ارسال رایگان برای خریدهای بالای ${faNum(settings.freeShippingFrom)} تومان`;
+        }
+        BLENDS.forEach((blend) => {
+          const item = settings.blends[blend.slug];
+          const hasOff = item.oldPricePerKg > item.pricePerKg;
+          const link = document.querySelector(`.blends .blend-card a.blend-link[href="#product/${blend.slug}"]`);
+          const card = link ? link.closest(".blend-card") : null;
+          if (card) {
+            const priceEl = card.querySelector(".blend-price");
+            const oldEl = card.querySelector(".blend-old");
+            if (priceEl) priceEl.textContent = toman(item.pricePerKg);
+            if (oldEl) {
+              oldEl.textContent = toman(item.oldPricePerKg);
+              oldEl.hidden = !hasOff;
+            }
+          }
+          const addBtn = document.querySelector(`.hero-add[data-slug="${blend.slug}"]`);
+          if (addBtn) {
+            const slide = addBtn.closest(".hero-slide");
+            addBtn.dataset.price = String(item.pricePerKg);
+            const priceEl = slide ? slide.querySelector(".hero-price") : null;
+            const oldEl = slide ? slide.querySelector(".hero-old") : null;
+            const offEl = slide ? slide.querySelector(".hero-off") : null;
+            if (priceEl) priceEl.textContent = toman(item.pricePerKg);
+            if (oldEl) {
+              oldEl.textContent = toman(item.oldPricePerKg);
+              oldEl.hidden = !hasOff;
+            }
+            if (offEl) {
+              if (hasOff) offEl.textContent = `${faNum(Math.round((1 - item.pricePerKg / item.oldPricePerKg) * 100))}٪ تخفیف`;
+              offEl.hidden = !hasOff;
+            }
+          }
+        });
+      }
+
+      function refreshAll() {
+        applyToPage();
+        if (typeof window.refreshDuntalaSilo === "function") window.refreshDuntalaSilo();
+        if (typeof window.refreshDuntalaShop === "function") window.refreshDuntalaShop();
+      }
+
+      function renderLogin() {
+        const settings = window.DuntalaSettings.get();
+        const hint = settings.adminPass === "duntala"
+          ? `<p class="admin-note">رمز پیش‌فرض: <b dir="ltr">duntala</b> — این پنل نمایشی است و اطلاعات فقط در همین مرورگر ذخیره می‌شود.</p>`
+          : `<p class="admin-note">این پنل نمایشی است و اطلاعات فقط در همین مرورگر ذخیره می‌شود.</p>`;
+        adminContent.innerHTML = `
+          <div class="admin-card admin-login">
+            <h2>ورود مدیریت</h2>
+            <p>برای تغییر قیمت‌ها و تنظیمات فروشگاه، رمز مدیریت را وارد کنید.</p>
+            <form id="admin-login-form" novalidate>
+              <div class="admin-field">
+                <label for="admin-pass">رمز مدیریت</label>
+                <input id="admin-pass" type="password" autocomplete="current-password" maxlength="30" dir="ltr" required>
+              </div>
+              <p class="admin-error" id="admin-login-error" role="alert" hidden></p>
+              <button class="admin-btn" type="submit" style="width:100%">ورود به پنل</button>
+            </form>
+            ${hint}
+            <div class="admin-actions"><a class="admin-btn admin-btn-secondary" href="#top">بازگشت به فروشگاه</a></div>
+          </div>`;
+        const form = document.getElementById("admin-login-form");
+        const errorEl = document.getElementById("admin-login-error");
+        const input = document.getElementById("admin-pass");
+        if (!form || !errorEl || !input) return;
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const value = input.value.trim();
+          if (value !== window.DuntalaSettings.get().adminPass) {
+            errorEl.textContent = "رمز مدیریت درست نیست.";
+            errorEl.hidden = false;
+            input.classList.add("is-invalid");
+            input.focus();
+            return;
+          }
+          setLoggedIn(true);
+          renderAdmin();
+        });
+      }
+
+      function renderPanel() {
+        const settings = window.DuntalaSettings.get();
+        const blendRows = BLENDS.map((blend) => {
+          const item = settings.blends[blend.slug];
+          return `<tr>
+            <td><span class="admin-name">${esc(blend.name)}</span></td>
+            <td><input type="text" inputmode="numeric" dir="ltr" data-blend="${blend.slug}" data-field="pricePerKg" value="${item.pricePerKg}" aria-label="قیمت هر کیلو ${esc(blend.name)}"></td>
+            <td><input type="text" inputmode="numeric" dir="ltr" data-blend="${blend.slug}" data-field="oldPricePerKg" value="${item.oldPricePerKg}" aria-label="قیمت قبل از تخفیف ${esc(blend.name)}"></td>
+          </tr>`;
+        }).join("");
+        const beanRows = BEANS.map((bean) => `<tr>
+            <td><span class="admin-name">${esc(bean.name)}</span><span class="admin-sub">${esc(bean.sub)}</span></td>
+            <td><input type="text" inputmode="numeric" dir="ltr" data-bean="${esc(bean.key)}" value="${settings.beans[bean.key]}" aria-label="قیمت هر کیلو ${esc(bean.name)}"></td>
+          </tr>`).join("");
+        let orders = [];
+        try {
+          const raw = JSON.parse(localStorage.getItem("duntala_orders") || "[]");
+          if (Array.isArray(raw)) orders = raw;
+        } catch (e) { orders = []; }
+        const orderList = orders.slice().reverse().map((order) => {
+          if (!order || typeof order !== "object") return "";
+          const customer = order.customer && typeof order.customer === "object" ? order.customer : {};
+          const items = Array.isArray(order.items) ? order.items : [];
+          const lines = items.map((item) => `<div class="admin-order-line"><span>${esc(item.name || "قهوه")}${item.grams ? ` — ${faNum(Number(item.grams) || 0)} گرم` : ""}${Number(item.qty) > 1 ? ` × ${faNum(Number(item.qty))}` : ""}${item.grind ? ` · ${esc(item.grind)}` : ""}</span><strong>${toman(Number(item.price) || 0)}</strong></div>`).join("");
+          return `<div class="admin-order">
+            <div class="admin-order-head"><span class="admin-order-num">${esc(order.number || "")}</span><span class="admin-order-meta">${esc(order.date || "")} — ${esc(order.time || "")}</span></div>
+            <div class="admin-order-line"><span>مشتری</span><strong>${esc(customer.name || "")}</strong></div>
+            <div class="admin-order-line"><span>موبایل</span><strong dir="ltr">${esc(customer.mobile || "")}</strong></div>
+            <div class="admin-order-line"><span>نشانی</span><span style="max-width:70%;text-align:left">${esc(customer.address || "")}</span></div>
+            ${customer.postal ? `<div class="admin-order-line"><span>کد پستی</span><strong dir="ltr">${esc(customer.postal)}</strong></div>` : ""}
+            ${customer.note ? `<div class="admin-order-line"><span>توضیح</span><span style="max-width:70%;text-align:left">${esc(customer.note)}</span></div>` : ""}
+            ${lines}
+            <div class="admin-order-line"><span>حمل و نقل</span><strong>${Number(order.shipping) === 0 ? "رایگان" : toman(Number(order.shipping) || 0)}</strong></div>
+            <div class="admin-order-line"><span>مبلغ نهایی</span><strong>${toman(Number(order.grand) || 0)}</strong></div>
+          </div>`;
+        }).join("");
+        const tab = (name, label) => `<button class="admin-tab" type="button" role="tab" data-admin-tab="${name}" aria-selected="${activeTab === name}">${label}</button>`;
+        adminContent.innerHTML = `
+          <div class="admin-topbar">
+            <div>
+              <h1 class="admin-title">پنل مدیریت دون طلا</h1>
+              <p class="admin-lead">قیمت‌ها، تنظیمات ارسال و سفارش‌ها را از اینجا ببینید و تغییر دهید.</p>
+            </div>
+            <div class="admin-actions" style="margin-top:0">
+              <a class="admin-btn admin-btn-secondary" href="#top">مشاهده فروشگاه</a>
+              <button class="admin-btn admin-btn-secondary" type="button" id="admin-logout">خروج</button>
+            </div>
+          </div>
+          <div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت">
+            ${tab("products", "میکس‌ها")}
+            ${tab("beans", "دانه‌های سیلو")}
+            ${tab("settings", "تنظیمات ارسال")}
+            ${tab("orders", `سفارش‌ها (${faNum(orders.length)})`)}
+          </div>
+          <form id="admin-form" novalidate>
+            <div class="admin-card">
+              <p class="admin-error" id="admin-save-error" role="alert" hidden></p>
+              <div class="admin-panel" data-admin-panel="products">
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead><tr><th>میکس</th><th>قیمت هر کیلو (تومان)</th><th>قیمت قبل از تخفیف (تومان)</th></tr></thead>
+                    <tbody>${blendRows}</tbody>
+                  </table>
+                </div>
+                <p class="admin-note">قیمت‌ها به تومان و برای بسته ۱ کیلوگرمی است. قیمت ۲۵۰ و ۵۰۰ گرم و سبد خرید خودکار از روی قیمت هر کیلو حساب می‌شود. اگر قیمت قبل از تخفیف را برابر قیمت فعلی بگذارید، تخفیف حذف می‌شود.</p>
+              </div>
+              <div class="admin-panel" data-admin-panel="beans" hidden>
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead><tr><th>دانه سیلو</th><th>قیمت هر کیلو (تومان)</th></tr></thead>
+                    <tbody>${beanRows}</tbody>
+                  </table>
+                </div>
+                <p class="admin-note">قیمت سیلوها پایه قیمت سطل «انتخاب شما (God Mode)» است. قیمت سطل بین ارزان‌ترین و گران‌ترین دانه سیلو نگه داشته می‌شود.</p>
+              </div>
+              <div class="admin-panel" data-admin-panel="settings" hidden>
+                <div class="admin-field">
+                  <label for="admin-ship">هزینه ارسال (تومان)</label>
+                  <input id="admin-ship" type="text" inputmode="numeric" dir="ltr" value="${settings.shipping}">
+                </div>
+                <div class="admin-field">
+                  <label for="admin-free">ارسال رایگان از این مبلغ به بالا (تومان)</label>
+                  <input id="admin-free" type="text" inputmode="numeric" dir="ltr" value="${settings.freeShippingFrom}">
+                </div>
+                <p class="admin-note">اگر هزینه ارسال را ۰ بگذارید یا «ارسال رایگان از» را ۰ بگذارید، همه سفارش‌ها رایگان ارسال می‌شوند.</p>
+                <h3 class="admin-subhead">تغییر رمز مدیریت</h3>
+                <div class="admin-field">
+                  <label for="admin-new-pass">رمز جدید (اختیاری)</label>
+                  <input id="admin-new-pass" type="password" autocomplete="new-password" maxlength="30" dir="ltr" placeholder="خالی = بدون تغییر">
+                  <small>رمز جدید باید بین ۴ تا ۳۰ حرف باشد. این رمز فقط برای همین پنل نمایشی است و در همین مرورگر ذخیره می‌شود.</small>
+                </div>
+              </div>
+              <div class="admin-panel" data-admin-panel="orders" hidden>
+                ${orderList || `<div class="admin-empty">هنوز سفارشی ثبت نشده است.<br>سفارش‌ها فقط در همین مرورگر ذخیره می‌شوند.</div>`}
+              </div>
+            </div>
+            <div class="admin-actions" id="admin-save-actions">
+              <button class="admin-btn" type="submit">ذخیره تغییرات</button>
+              <button class="admin-btn admin-btn-danger" type="button" id="admin-reset">بازگردانی به حالت اول</button>
+            </div>
+          </form>
+          <p class="admin-note">این پنل نمایشی است. تغییرات فقط در همین مرورگر ذخیره می‌شود و برای بازدیدکننده‌های دیگر دیده نمی‌شود. برای پنل واقعی و مشترک، به سرور و دیتابیس نیاز است.</p>`;
+
+        const form = document.getElementById("admin-form");
+        const errorEl = document.getElementById("admin-save-error");
+        const saveActions = document.getElementById("admin-save-actions");
+        if (!form || !errorEl) return;
+
+        function showTab(name) {
+          activeTab = name;
+          adminContent.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+            const on = btn.dataset.adminTab === name;
+            btn.setAttribute("aria-selected", String(on));
+          });
+          adminContent.querySelectorAll("[data-admin-panel]").forEach((panel) => {
+            panel.hidden = panel.dataset.adminPanel !== name;
+          });
+          if (saveActions) saveActions.hidden = name === "orders";
+        }
+        adminContent.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => showTab(btn.dataset.adminTab));
+        });
+        showTab(activeTab);
+
+        const logoutBtn = document.getElementById("admin-logout");
+        if (logoutBtn) logoutBtn.addEventListener("click", () => { setLoggedIn(false); renderAdmin(); });
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          errorEl.hidden = true;
+          adminContent.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+          const fail = (message, el) => {
+            errorEl.textContent = message;
+            errorEl.hidden = false;
+            if (el) {
+              el.classList.add("is-invalid");
+              showTab(el.dataset.blend ? "products" : el.dataset.bean ? "beans" : "settings");
+              el.focus();
+            }
+          };
+          const next = JSON.parse(JSON.stringify(window.DuntalaSettings.get()));
+          for (const blend of BLENDS) {
+            const priceEl = form.querySelector(`[data-blend="${blend.slug}"][data-field="pricePerKg"]`);
+            const oldEl = form.querySelector(`[data-blend="${blend.slug}"][data-field="oldPricePerKg"]`);
+            const price = readNumber(priceEl ? priceEl.value : "");
+            const old = readNumber(oldEl ? oldEl.value : "");
+            if (!Number.isFinite(price) || price < 500000 || price > 50000000) return fail(`قیمت هر کیلو ${blend.name} باید بین ۵۰۰٬۰۰۰ و ۵۰٬۰۰۰٬۰۰۰ تومان باشد.`, priceEl);
+            if (!Number.isFinite(old) || old < 0 || old > 100000000) return fail(`قیمت قبل از تخفیف ${blend.name} باید بین ۰ و ۱۰۰٬۰۰۰٬۰۰۰ تومان باشد.`, oldEl);
+            if (old > 0 && old < price) return fail(`قیمت قبل از تخفیف ${blend.name} نباید کمتر از قیمت فعلی باشد. برای حذف تخفیف، همان قیمت فعلی را وارد کنید.`, oldEl);
+            next.blends[blend.slug] = { pricePerKg: price, oldPricePerKg: old };
+          }
+          for (const bean of BEANS) {
+            const el = form.querySelector(`[data-bean="${bean.key}"]`);
+            const price = readNumber(el ? el.value : "");
+            if (!Number.isFinite(price) || price < 500000 || price > 50000000) return fail(`قیمت هر کیلو ${bean.name} باید بین ۵۰۰٬۰۰۰ و ۵۰٬۰۰۰٬۰۰۰ تومان باشد.`, el);
+            next.beans[bean.key] = price;
+          }
+          const shipEl = document.getElementById("admin-ship");
+          const ship = readNumber(shipEl ? shipEl.value : "");
+          if (!Number.isFinite(ship) || ship < 0 || ship > 5000000) return fail("هزینه ارسال باید بین ۰ و ۵٬۰۰۰٬۰۰۰ تومان باشد.", shipEl);
+          next.shipping = ship;
+          const freeEl = document.getElementById("admin-free");
+          const freeFrom = readNumber(freeEl ? freeEl.value : "");
+          if (!Number.isFinite(freeFrom) || freeFrom < 0 || freeFrom > 200000000) return fail("حداقل خرید برای ارسال رایگان باید بین ۰ و ۲۰۰٬۰۰۰٬۰۰۰ تومان باشد.", freeEl);
+          next.freeShippingFrom = freeFrom;
+          const passEl = document.getElementById("admin-new-pass");
+          const newPass = passEl ? passEl.value.trim() : "";
+          if (newPass) {
+            if (newPass.length < 4 || newPass.length > 30) return fail("رمز جدید مدیریت باید حداقل ۴ و حداکثر ۳۰ حرف باشد.", passEl);
+            next.adminPass = newPass;
+          }
+          if (!window.DuntalaSettings.save(next)) return fail("ذخیره نشد. حافظه مرورگر در دسترس نیست.", null);
+          refreshAll();
+          if (typeof window.duntalaToast === "function") window.duntalaToast("تغییرات ذخیره شد", false);
+          renderAdmin();
+        });
+
+        const resetBtn = document.getElementById("admin-reset");
+        if (resetBtn) resetBtn.addEventListener("click", () => {
+          if (!window.confirm("همه قیمت‌ها، تنظیمات و رمز مدیریت به حالت اول برگردد؟")) return;
+          if (!window.DuntalaSettings.reset()) {
+            errorEl.textContent = "ذخیره نشد. حافظه مرورگر در دسترس نیست.";
+            errorEl.hidden = false;
+            return;
+          }
+          refreshAll();
+          if (typeof window.duntalaToast === "function") window.duntalaToast("به حالت اول برگشت", false);
+          renderAdmin();
+        });
+      }
+
+      function renderAdmin() {
+        if (!isLoggedIn()) { renderLogin(); return; }
+        renderPanel();
+      }
+
+      applyToPage();
+      if (window.DuntalaSettings.server) {
+        const adminLink = document.querySelector('.footer-bottom a[href="#admin"]');
+        if (adminLink && window.DUNTALA_WP.adminUrl) {
+          adminLink.href = window.DUNTALA_WP.adminUrl;
+          adminLink.target = "_top";
+          adminLink.textContent = "مدیریت فروشگاه (وردپرس)";
+        }
+        window.renderDuntalaAdmin = function () {};
+      } else {
+        window.renderDuntalaAdmin = renderAdmin;
+        if (location.hash === "#admin") renderAdmin();
+      }
     })();
   </script>
 
