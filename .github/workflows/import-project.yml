@@ -1,0 +1,26 @@
+name: Import project
+on:
+  push:
+    paths:
+      - .github/workflows/import-project.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update batman image from preview
+        run: |
+          set -e
+          curl -fsSL "https://duntala-shop-demo-tizw3a-preview.freebuff.site/batman.jpg?v=1" -o batman.jpg
+          if [ -d wordpress-plugin/duntala-shop/assets ]; then cp batman.jpg wordpress-plugin/duntala-shop/assets/batman.jpg; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Update batman.jpg from preview"
+          fi
+          git rm -q .github/workflows/import-project.yml
+          git commit -m "Remove import workflow"
+          git push
